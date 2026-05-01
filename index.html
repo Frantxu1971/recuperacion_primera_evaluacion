@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ley de Ohm — 1º CFGB Electricidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-v: #E67E22;
+  --color-v-light: #FDEBD0;
+  --color-i: #2980B9;
+  --color-i-light: #D6EAF8;
+  --color-r: #E74C3C;
+  --color-r-light: #FADBD8;
+  --color-ok: #27AE60;
+  --color-ok-light: #D5F5E3;
+  --color-warn: #F39C12;
+  --color-warn-light: #FEF9E7;
+  --color-error: #C0392B;
+  --color-error-light: #FADBD8;
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F5F5F2;
+  --color-surface-offset: #EEECE8;
+  --color-surface-dynamic: #E2E0DB;
+  --color-text: #1A1A1A;
+  --color-text-muted: #555555;
+  --color-border: rgba(0,0,0,0.10);
+  --font-main: 'Atkinson Hyperlegible', sans-serif;
+  --radius: 12px;
+  --radius-md: 8px;
+  --radius-xl: 16px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --transition: 0.25s ease;
+  /* Calculadora - mapeada a colores del sistema */
+  --color-primary: #2980B9;
+  --color-primary-hover: #1a6a9a;
+  --color-primary-highlight: #D6EAF8;
+}
+[data-theme="dark"] {
+  --color-bg: #181818;
+  --color-surface: #242424;
+  --color-surface-2: #2a2a2a;
+  --color-surface-offset: #1e1e1e;
+  --color-surface-dynamic: #333333;
+  --color-text: #EEEEEE;
+  --color-text-muted: #AAAAAA;
+  --color-border: rgba(255,255,255,0.10);
+  --color-primary: #4f98c8;
+  --color-primary-hover: #3a80b0;
+  --color-primary-highlight: #1a3a50;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--font-main);background:var(--color-bg);color:var(--color-text);line-height:1.8;min-height:100vh;transition:background var(--transition),color var(--transition)}
+body.reduced-ui *{animation:none!important;transition:none!important}
+body.reduced-ui .deco{display:none}
+img,svg{display:block;max-width:100%}
+button{cursor:pointer;font-family:var(--font-main);font-size:1rem;border:none;border-radius:var(--radius);touch-action:manipulation}
+input,select{font-family:var(--font-main);font-size:1rem;border-radius:8px;border:2px solid var(--color-border);padding:6px 10px;background:var(--color-surface);color:var(--color-text)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--color-i);outline-offset:2px}
+h1,h2,h3{line-height:1.3;text-align:left}
+p,li{max-width:72ch}
+
+/* NAV */
+header{position:sticky;top:0;z-index:100;background:var(--color-surface);border-bottom:2px solid var(--color-border);box-shadow:var(--shadow)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 20px;flex-wrap:wrap}
+.nav-logo{font-weight:700;font-size:1.15rem;color:var(--color-v);margin-right:12px;white-space:nowrap}
+.nav-tabs{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.nav-tab{padding:8px 18px;border-radius:var(--radius);font-weight:700;font-size:1rem;background:transparent;color:var(--color-text-muted);border:2px solid transparent;transition:all var(--transition)}
+.nav-tab:hover{background:var(--color-v-light);color:var(--color-v)}
+.nav-tab.active{background:var(--color-v);color:#fff;border-color:var(--color-v)}
+.nav-controls{display:flex;gap:8px;margin-left:auto}
+.nav-btn{background:transparent;padding:6px 10px;font-size:1.1rem;border-radius:8px;color:var(--color-text-muted);border:2px solid var(--color-border);transition:all var(--transition)}
+.nav-btn:hover{background:var(--color-i-light);color:var(--color-i)}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.section-page{display:none}
+.section-page.active{display:block}
+
+/* SUBSECCIÓN APRENDE */
+.learn-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.learn-tab{padding:8px 16px;border-radius:var(--radius);font-size:0.95rem;font-weight:700;background:var(--color-surface);color:var(--color-text-muted);border:2px solid var(--color-border);transition:all var(--transition)}
+.learn-tab:hover{border-color:var(--color-r);color:var(--color-r)}
+.learn-tab.active{background:var(--color-r);color:#fff;border-color:var(--color-r)}
+.learn-panel{display:none}
+.learn-panel.active{display:block}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-header h2{font-size:1.4rem}
+
+/* COMPONENTES */
+.card{background:var(--color-surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:20px}
+.concept-box{background:var(--color-i-light);border-left:5px solid var(--color-i);border-radius:var(--radius);padding:16px 20px;margin:16px 0;color:#1a2d40}
+[data-theme="dark"] .concept-box{background:#1a2d40;color:var(--color-text)}
+.formula-box{background:var(--color-v-light);border:2px solid var(--color-v);border-radius:var(--radius);padding:14px 20px;margin:12px 0;font-size:1.15rem;font-weight:700;text-align:center;color:#7d3c00;animation:fadeIn 0.3s ease}
+[data-theme="dark"] .formula-box{background:#3d2000;color:#f5cba7}
+.step-box{background:var(--color-surface);border-left:4px solid var(--color-ok);border-radius:8px;padding:12px 16px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,0.06)}
+.step-box .step-num{font-weight:700;color:var(--color-ok);margin-right:8px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.82rem;font-weight:700}
+.badge-v{background:var(--color-v-light);color:var(--color-v)}
+.badge-i{background:var(--color-i-light);color:var(--color-i)}
+.badge-r{background:var(--color-r-light);color:var(--color-r)}
+.badge-ok{background:var(--color-ok-light);color:var(--color-ok)}
+
+.slider-group{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.slider-group label{font-weight:700;font-size:0.95rem}
+.slider-row{display:flex;align-items:center;gap:10px}
+.slider-row input[type=range]{flex:1;accent-color:var(--color-i)}
+.slider-val{font-weight:700;min-width:70px;font-size:1.05rem}
+
+.btn-primary{background:var(--color-ok);color:#fff;padding:10px 22px;font-weight:700;transition:all var(--transition)}
+.btn-primary:hover{opacity:0.85;transform:translateY(-1px)}
+.btn-secondary{background:var(--color-surface);color:var(--color-text);border:2px solid var(--color-border);padding:10px 22px;font-weight:700}
+.btn-check{background:var(--color-v);color:#fff;padding:10px 22px;font-weight:700}
+.btn-check:hover{opacity:0.85}
+.btn-sm{padding:6px 14px;font-size:0.9rem}
+
+.feedback-ok{background:var(--color-ok-light);border:2px solid var(--color-ok);border-radius:var(--radius);padding:12px 16px;color:#145a32;margin-top:10px;animation:fadeIn 0.3s ease}
+.feedback-error{background:var(--color-error-light);border:2px solid var(--color-error);border-radius:var(--radius);padding:12px 16px;color:#641e16;margin-top:10px;animation:shake 0.3s ease}
+.progress-bar-wrap{background:var(--color-border);border-radius:20px;height:14px;overflow:hidden;margin:8px 0}
+.progress-bar{height:100%;background:var(--color-ok);border-radius:20px;transition:width 0.5s ease}
+
+/* CALCULADORA */
+.calc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;align-items:center;justify-content:center}
+.calc-overlay.open{display:flex}
+.calc-box{background:var(--color-surface);border-radius:var(--radius);padding:20px;width:280px;box-shadow:0 8px 32px rgba(0,0,0,0.2)}
+.calc-display{background:#111;color:#0f0;font-size:1.4rem;padding:10px 14px;border-radius:8px;text-align:right;margin-bottom:10px;min-height:48px;word-break:break-all}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc-btn{padding:12px;border-radius:8px;font-size:1rem;font-weight:700;background:var(--color-bg);color:var(--color-text);border:2px solid var(--color-border);transition:background var(--transition)}
+.calc-btn:hover{background:var(--color-i-light)}
+.calc-btn.op{color:var(--color-v);font-size:1.2rem}
+.calc-btn.eq{background:var(--color-ok);color:#fff;grid-column:span 2}
+.calc-btn.clr{background:var(--color-error);color:#fff}
+
+/* TRIÁNGULO OHM */
+.triangle-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0}
+.triangle-formula{min-height:50px;text-align:center}
+
+/* CIRCUITO PARALELO RAMAS */
+.ramas-btns{display:flex;gap:8px;margin-bottom:12px}
+.rama-btn{padding:8px 18px;border-radius:var(--radius);border:2px solid var(--color-border);font-weight:700;background:var(--color-surface);color:var(--color-text-muted);transition:all var(--transition)}
+.rama-btn.active{background:var(--color-i);color:#fff;border-color:var(--color-i)}
+
+/* COLAPSABLE */
+.collapsible-btn{background:var(--color-surface);border:2px solid var(--color-border);width:100%;text-align:left;padding:10px 16px;font-weight:700;border-radius:var(--radius);color:var(--color-text-muted);cursor:pointer;transition:all var(--transition)}
+.collapsible-btn:hover{border-color:var(--color-i);color:var(--color-i)}
+.collapsible-content{display:none;padding:14px 16px;background:var(--color-i-light);border-radius:0 0 var(--radius) var(--radius);border:2px solid var(--color-i);border-top:0;margin-bottom:12px}
+.collapsible-content.open{display:block}
+
+/* MODO DISEÑADOR */
+.designer-section{background:var(--color-ok-light);border-radius:var(--radius);padding:16px;margin-top:12px;border:2px solid var(--color-ok)}
+[data-theme="dark"] .designer-section{background:#1a3d28}
+
+.step-nav{display:flex;align-items:center;gap:16px;margin-top:16px}
+.step-indicator{font-weight:700;color:var(--color-text-muted)}
+
+/* QUÉ PASA */
+.que-pasa-box{background:var(--color-warn-light);border:2px solid var(--color-warn);border-radius:var(--radius);padding:16px;margin-top:12px}
+.que-pasa-answer{display:none;background:var(--color-ok-light);border:2px solid var(--color-ok);border-radius:var(--radius);padding:12px;margin-top:10px;animation:fadeIn 0.3s ease}
+
+/* PRACTICAR — PLACEHOLDER */
+.placeholder-box{background:var(--color-warn-light);border:3px dashed var(--color-warn);border-radius:var(--radius);padding:32px;text-align:center;color:var(--color-text-muted);font-size:1.1rem}
+
+/* RESISTENCIA EQ TABS */
+.req-tabs{display:flex;gap:6px;margin-bottom:16px}
+.req-tab{padding:7px 14px;border-radius:var(--radius);font-size:0.92rem;font-weight:700;background:var(--color-surface);border:2px solid var(--color-border);color:var(--color-text-muted);transition:all var(--transition)}
+.req-tab.active{background:var(--color-r);color:#fff;border-color:var(--color-r)}
+.req-panel{display:none}
+.req-panel.active{display:block}
+
+/* ANIMACIONES */
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@prefers-reduced-motion: reduce{*{animation:none!important}}
+
+/* FOOTER */
+footer{background:var(--color-surface);border-top:2px solid var(--color-border);text-align:center;padding:18px 20px;color:var(--color-text-muted);font-size:0.9rem;line-height:2}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .nav-inner{padding:8px 12px}
+  .nav-tab{padding:7px 12px;font-size:0.9rem}
+  main{padding:16px 12px 40px}
+  .card{padding:16px}
+}
+
+/* SVG CIRCUIT */
+.circuit-svg{background:var(--color-bg);border-radius:var(--radius);border:2px solid var(--color-border);margin:12px 0}
+
+/* ═══════════════════════════════════════════
+   MOTOR DE TEST — CSS
+   Penalización: +1 correcta / -1/3 fallo / 0 en blanco
+   Nota 0-10
+═══════════════════════════════════════════ */
+.test-setup { margin-bottom:20px; }
+.test-filter-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+.test-filter-label { font-weight:700; font-size:0.88rem; color:var(--color-text-muted); white-space:nowrap; min-width:70px; }
+.filter-btn {
+  padding:6px 13px; border-radius:var(--radius); font-size:0.85rem; font-weight:700;
+  background:var(--color-surface); border:2px solid var(--color-border);
+  color:var(--color-text-muted); transition:all var(--transition); cursor:pointer;
+}
+.filter-btn:hover { border-color:var(--color-i); color:var(--color-i); }
+.filter-btn.active { background:var(--color-i); color:#fff; border-color:var(--color-i); }
+
+.test-start-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+.test-count-badge {
+  background:var(--color-i-light); color:var(--color-i);
+  font-weight:700; padding:6px 13px; border-radius:var(--radius); font-size:0.9rem;
+}
+
+/* Aviso anti-IA */
+.anti-ai-banner {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  border: 2px solid #f39c12; border-radius:var(--radius);
+  padding:14px 18px; margin-bottom:16px;
+  display:flex; gap:12px; align-items:flex-start;
+}
+.anti-ai-banner .ai-icon { font-size:1.6rem; line-height:1; flex-shrink:0; }
+.anti-ai-banner .ai-text { font-size:0.9rem; color:#7d6608; line-height:1.5; }
+.anti-ai-banner .ai-text strong { color:#6e4800; display:block; font-size:0.95rem; margin-bottom:4px; }
+
+/* Temporizador */
+.test-timer {
+  display:inline-flex; align-items:center; gap:6px;
+  font-weight:700; font-size:0.95rem; padding:5px 12px;
+  border-radius:var(--radius); background:var(--color-surface);
+  border:2px solid var(--color-border);
+}
+.test-timer.warn  { border-color:#f39c12; color:#f39c12; }
+.test-timer.danger{ border-color:var(--color-error); color:var(--color-error); animation: pulse 0.8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* Progreso y meta-fila */
+.test-meta-row {
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:0.88rem; color:var(--color-text-muted); margin-bottom:6px; flex-wrap:wrap; gap:6px;
+}
+.score-live {
+  display:flex; gap:10px; align-items:center; font-weight:700; font-size:0.88rem;
+}
+.score-live .s-ok   { color:var(--color-ok); }
+.score-live .s-fail { color:var(--color-error); }
+.score-live .s-nota {
+  background:var(--color-i); color:#fff; padding:2px 9px;
+  border-radius:20px; font-size:0.85rem;
+}
+
+/* Tarjeta de pregunta */
+.test-question-card {
+  background:var(--color-surface); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:20px; margin-bottom:14px;
+}
+.test-bloque-badge {
+  display:inline-block; padding:3px 10px; border-radius:20px;
+  font-size:0.78rem; font-weight:700; margin-bottom:8px;
+}
+.bb-ohm      { background:var(--color-v-light); color:var(--color-v); }
+.bb-serie    { background:var(--color-i-light); color:var(--color-i); }
+.bb-paralelo { background:var(--color-r-light); color:var(--color-r); }
+.bb-divisor  { background:var(--color-ok-light); color:var(--color-ok); }
+.test-enunciado { font-size:1.05rem; font-weight:700; line-height:1.5; margin-bottom:16px; }
+
+/* Opciones */
+.test-options { display:flex; flex-direction:column; gap:8px; }
+.test-option {
+  display:flex; align-items:flex-start; gap:10px; padding:11px 15px;
+  border-radius:var(--radius); border:2px solid var(--color-border);
+  background:var(--color-surface); cursor:pointer; font-size:0.97rem;
+  line-height:1.5; transition:all var(--transition); text-align:left; width:100%;
+}
+.test-option:hover:not([disabled]) { border-color:var(--color-i); background:var(--color-i-light); }
+.test-option .opt-letter { font-weight:700; min-width:20px; color:var(--color-text-muted); }
+.test-option.correct   { border-color:var(--color-ok);    background:var(--color-ok-light);    }
+.test-option.wrong     { border-color:var(--color-error);  background:var(--color-error-light);  }
+.test-option.show-correct { border-color:var(--color-ok); background:var(--color-ok-light); }
+.test-option[disabled] { cursor:default; }
+
+/* Botón en blanco */
+.btn-blank {
+  padding:7px 16px; border-radius:var(--radius); font-size:0.88rem; font-weight:700;
+  background:var(--color-surface); border:2px solid var(--color-border);
+  color:var(--color-text-muted); cursor:pointer; transition:all var(--transition);
+}
+.btn-blank:hover { border-color:#f39c12; color:#f39c12; }
+
+/* Explicación */
+.test-explanation {
+  background:#fef9e7; border:2px solid #f39c12; border-radius:var(--radius);
+  padding:11px 15px; margin-top:10px; font-size:0.93rem; animation:fadeIn 0.3s ease;
+}
+.test-explanation strong { color:#7d6608; }
+
+/* Niveles */
+.nivel-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.78rem; font-weight:700; }
+.nivel-1 { background:#d5f5e3; color:#145a32; }
+.nivel-2 { background:#fef9e7; color:#7d6608; }
+.nivel-3 { background:var(--color-error-light); color:#641e16; }
+
+/* Nav row */
+.test-nav-row {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:12px; gap:10px; flex-wrap:wrap;
+}
+
+/* ── RESULTADOS ── */
+.test-result-card { text-align:center; padding:28px 16px; }
+.result-nota-big {
+  font-size:4rem; font-weight:700; line-height:1; margin-bottom:4px;
+}
+.result-raw  { font-size:1rem; color:var(--color-text-muted); margin-bottom:4px; }
+.result-msg  { font-size:1.1rem; color:var(--color-text-muted); margin-bottom:20px; }
+.result-formula-box {
+  background:var(--color-surface); border:2px solid var(--color-border);
+  border-radius:var(--radius); padding:12px 18px; display:inline-block;
+  margin-bottom:20px; font-size:0.9rem; color:var(--color-text-muted); line-height:1.8;
+}
+.result-formula-box strong { color:var(--color-i); }
+.result-breakdown { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:20px; }
+.result-blk {
+  background:var(--color-surface); border:2px solid var(--color-border);
+  border-radius:var(--radius); padding:11px 16px; min-width:120px; text-align:center;
+}
+.result-blk .blk-name  { font-size:0.82rem; color:var(--color-text-muted); font-weight:700; }
+.result-blk .blk-nota  { font-size:1.5rem; font-weight:700; margin-top:3px; }
+.result-blk .blk-stats { font-size:0.78rem; color:var(--color-text-muted); }
+.result-blk.pass .blk-nota { color:var(--color-ok); }
+.result-blk.fail .blk-nota { color:var(--color-error); }
+
+.history-row {
+  display:flex; align-items:center; gap:8px; padding:7px 0;
+  border-bottom:1px solid var(--color-border); font-size:0.9rem;
+}
+.history-row .h-num   { font-weight:700; min-width:26px; color:var(--color-text-muted); }
+.history-row .h-q     { flex:1; }
+.history-row .h-blk   { font-size:0.78rem; font-weight:700; }
+.history-row .h-ok    { font-size:1.05rem; min-width:22px; text-align:center; }
+
+
+/* ===== MODO EXAMEN ===== */
+.exam-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 10px}
+.exam-field{display:flex;flex-direction:column;gap:4px}
+.exam-field label{font-size:.82rem;font-weight:700;color:var(--color-text-muted)}
+.exam-field input{padding:10px 12px;border-radius:var(--radius);border:2px solid var(--color-border);background:var(--color-surface);font:inherit}
+.exam-alert{margin-top:10px;padding:10px 12px;border-radius:var(--radius);background:var(--color-error-light);border:2px solid var(--color-error);color:#7b241c;font-size:.9rem;display:none}
+.exam-alert.warn{display:block}
+.focus-counter{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:var(--color-error-light);color:#7b241c;font-weight:700;font-size:.85rem}
+.print-header{display:none}
+@media print{
+  body *{visibility:hidden !important}
+  #testResults, #testResults *{visibility:visible !important}
+  #testResults{display:block !important; position:absolute; left:0; top:0; width:100%; background:#fff; padding:0 !important}
+  .print-header{display:block !important; border:2px solid #000; padding:14px; margin-bottom:14px; font-size:12pt}
+  .print-header h2{margin:0 0 8px 0; font-size:18pt}
+  .print-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .no-print{display:none !important}
+  details{display:block !important}
+  details > summary{display:none !important}
+}
+
+
+.exam-browser-tip{margin:12px 0 0;padding:10px 12px;border-radius:var(--radius);background:var(--color-i-light);border:2px solid var(--color-i);color:#154360;font-size:.9rem}
+.exam-browser-tip strong{display:block;margin-bottom:4px}
+body.exam-running header,
+body.exam-running #sec-aprende,
+body.exam-running #sec-practica{display:none !important}
+body.exam-running main{padding-top:18px}
+body.exam-running #sec-test{display:block !important}
+body.exam-running .card{max-width:980px;margin:0 auto}
+.fullscreen-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:var(--color-ok-light);color:var(--color-ok);font-weight:700;font-size:.85rem}
+
+
+
+.block-table-wrap{margin-top:18px;overflow-x:auto}
+.block-table{width:100%;border-collapse:collapse;background:var(--color-surface);border:2px solid var(--color-border);border-radius:var(--radius);overflow:hidden}
+.block-table th,.block-table td{padding:10px 12px;border-bottom:1px solid var(--color-border);text-align:center;font-size:.92rem}
+.block-table th{background:var(--color-surface-2);font-weight:700}
+.block-table td:first-child,.block-table th:first-child{text-align:left}
+.block-pass{color:var(--color-ok);font-weight:700}
+.block-fail{color:var(--color-error);font-weight:700}
+.block-total td{font-weight:700;background:var(--color-surface-2)}
+@media print{.block-table-wrap{margin-top:12px}.block-table th,.block-table td{font-size:10.5pt;padding:8px 10px}}
+
+
+/* ===== PASADA VISUAL FINAL ===== */
+#sec-test .card{max-width:1040px;margin:0 auto}
+.test-setup{margin:18px 0 22px;padding:18px;border:2px solid var(--color-border);border-radius:calc(var(--radius) + 2px);background:linear-gradient(180deg,var(--color-surface-2) 0%, var(--color-surface) 100%)}
+.test-filter-row{gap:10px;margin-bottom:12px}
+.test-filter-label{min-width:88px;font-size:.84rem;letter-spacing:.02em;text-transform:uppercase}
+.test-count-badge{padding:7px 12px;border-radius:999px;font-size:.86rem;line-height:1.35}
+.test-start-row{margin-top:16px;padding-top:14px;border-top:1px dashed var(--color-border)}
+.anti-ai-banner,.exam-browser-tip{box-shadow:var(--shadow)}
+.anti-ai-banner{padding:14px 16px;border-radius:calc(var(--radius) + 2px)}
+.exam-browser-tip{margin-top:10px;padding:11px 14px}
+.exam-meta-grid{margin:16px 0 10px;gap:12px}
+.exam-field input{padding:11px 13px;background:var(--color-surface-2)}
+.test-meta-row{padding:10px 12px;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius);margin-bottom:10px}
+.score-live{gap:8px;flex-wrap:wrap}
+.score-live .s-nota,.focus-counter,.fullscreen-badge,.test-timer{border-radius:999px}
+.test-question-card{padding:22px;border:1px solid var(--color-border);border-radius:calc(var(--radius) + 2px)}
+.test-enunciado{font-size:1.08rem;line-height:1.6;margin-bottom:18px}
+.test-options{gap:10px}
+.test-option{padding:13px 15px;border-radius:calc(var(--radius) + 1px)}
+.test-option .opt-letter{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:999px;background:var(--color-surface-2);font-size:.82rem}
+.test-nav-row{margin-top:14px;padding-top:10px;border-top:1px solid var(--color-border)}
+.test-result-card{padding:24px 8px 18px}
+.result-nota-big{font-size:4.4rem;letter-spacing:-0.04em}
+.result-raw{margin-bottom:8px}
+.result-msg{font-size:1.02rem;margin-bottom:16px}
+.result-formula-box{display:block;max-width:760px;margin:0 auto 18px;text-align:center}
+.result-breakdown{gap:12px;margin-bottom:18px}
+.result-blk{min-width:132px;padding:12px 16px;border-radius:calc(var(--radius) + 2px)}
+.block-table{box-shadow:var(--shadow)}
+.block-table th{font-size:.84rem;text-transform:uppercase;letter-spacing:.03em}
+.block-table tr:last-child td{border-bottom:none}
+#resHistory{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:8px 14px}
+.print-header{border-radius:0}
+@media (max-width: 720px){
+  .test-setup{padding:14px}
+  .test-filter-label{min-width:auto;width:100%}
+  .test-start-row{align-items:stretch}
+  .test-start-row .btn-primary{width:100%}
+  .test-meta-row{padding:10px}
+  .test-question-card{padding:16px}
+  .test-option{padding:12px 13px}
+  .test-nav-row{justify-content:center}
+  .test-nav-row button{flex:1 1 100%}
+  .result-nota-big{font-size:3.5rem}
+}
+
+
+/* ===== PRÁCTICA GUIADA ===== */
+.practice-shell{display:grid;gap:18px}
+.practice-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.practice-tab{padding:8px 14px;border-radius:var(--radius);font-size:.9rem;font-weight:700;background:var(--color-surface);border:2px solid var(--color-border);color:var(--color-text-muted);cursor:pointer;transition:all var(--transition)}
+.practice-tab.active{background:var(--color-i);border-color:var(--color-i);color:#fff}
+.practice-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.practice-levels{display:flex;gap:8px;flex-wrap:wrap}
+.practice-level{padding:5px 10px;border-radius:999px;background:var(--color-surface-2);border:1px solid var(--color-border);font-size:.82rem;font-weight:700;color:var(--color-text-muted)}
+.practice-level.active{background:var(--color-v-light);color:var(--color-v);border-color:var(--color-v)}
+.practice-level{cursor:pointer;appearance:none}.practice-level:hover{border-color:var(--color-v);color:var(--color-v)}
+.practice-card{border:2px solid var(--color-border);border-radius:calc(var(--radius) + 2px);background:linear-gradient(180deg,var(--color-surface-2),var(--color-surface));padding:18px}
+.practice-statement{font-size:1.05rem;font-weight:700;line-height:1.6;margin-bottom:14px}
+.practice-help{background:var(--color-i-light);border:1px solid var(--color-i);border-radius:var(--radius);padding:10px 12px;font-size:.92rem;color:#154360;margin-bottom:14px}
+.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.practice-field label{display:block;font-size:.84rem;font-weight:700;color:var(--color-text-muted);margin-bottom:5px}
+.practice-field input{width:100%;padding:11px 12px;border:2px solid var(--color-border);border-radius:var(--radius);background:var(--color-surface);font:inherit}
+.practice-actions{display:flex;gap:10px;flex-wrap:wrap}
+.practice-feedback{margin-top:14px;padding:12px 14px;border-radius:var(--radius);display:none}
+.practice-feedback.ok{display:block;background:var(--color-ok-light);border:2px solid var(--color-ok);color:#145a32}
+.practice-feedback.fail{display:block;background:var(--color-error-light);border:2px solid var(--color-error);color:#641e16}
+.practice-solution{margin-top:10px;font-size:.93rem;line-height:1.65}
+.practice-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.88rem;color:var(--color-text-muted);margin-bottom:10px}
+.practice-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--color-surface);border:1px solid var(--color-border);font-weight:700}
+@media (max-width:720px){.practice-card{padding:14px}.practice-actions button{flex:1 1 100%}}
+
+
+
+/* ── Calculadora del Test ───────────────── */
+
+
+@media (max-width: 480px) {
+  .test-option { min-height: 44px; align-items: center; }
+  .test-nav-row button { min-height: 44px; }
+  button, input, select { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- CALCULADORA -->
+<div class="calc-overlay" id="calcOverlay" role="dialog" aria-label="Calculadora básica">
+  <div class="calc-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong>🧮 Calculadora</strong>
+      <button type="button" class="btn-secondary btn-sm" onclick="document.getElementById('calcOverlay').classList.remove('open')">✕ Cerrar</button>
+    </div>
+    <div class="calc-display" id="calcDisplay">0</div>
+    <div class="calc-grid">
+      <button type="button" class="calc-btn clr" onclick="calcClear()">C</button>
+      <button type="button" class="calc-btn op" onclick="calcOp('(')">(</button>
+      <button type="button" class="calc-btn op" onclick="calcOp(')')">)</button>
+      <button type="button" class="calc-btn op" onclick="calcOp('/')">÷</button>
+      <button type="button" class="calc-btn" onclick="calcOp('7')">7</button>
+      <button type="button" class="calc-btn" onclick="calcOp('8')">8</button>
+      <button type="button" class="calc-btn" onclick="calcOp('9')">9</button>
+      <button type="button" class="calc-btn op" onclick="calcOp('*')">×</button>
+      <button type="button" class="calc-btn" onclick="calcOp('4')">4</button>
+      <button type="button" class="calc-btn" onclick="calcOp('5')">5</button>
+      <button type="button" class="calc-btn" onclick="calcOp('6')">6</button>
+      <button type="button" class="calc-btn op" onclick="calcOp('-')">−</button>
+      <button type="button" class="calc-btn" onclick="calcOp('1')">1</button>
+      <button type="button" class="calc-btn" onclick="calcOp('2')">2</button>
+      <button type="button" class="calc-btn" onclick="calcOp('3')">3</button>
+      <button type="button" class="calc-btn op" onclick="calcOp('+')">+</button>
+      <button type="button" class="calc-btn" onclick="calcOp('0')">0</button>
+      <button type="button" class="calc-btn" onclick="calcOp('.')">.</button>
+      <button type="button" class="calc-btn eq" onclick="calcEqual()">=</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="nav-inner">
+    <div class="nav-logo">⚡ Ley de Ohm</div>
+    <nav class="nav-tabs" role="tablist" aria-label="Secciones principales">
+      <button type="button" class="nav-tab active" role="tab" aria-selected="true" onclick="showSection('aprende',this)">⚡ Aprende</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" onclick="showSection('practica',this)">✏️ Práctica</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" onclick="showSection('test',this)">📝 Test de recuperación</button>
+    </nav>
+    <div class="nav-controls">
+      <button type="button" class="nav-btn" id="themeToggle" aria-label="Cambiar modo oscuro" title="Modo oscuro">🌙</button>
+      <button type="button" class="nav-btn" id="quietToggle" aria-label="Modo sin ruido visual" title="Modo tranquilo">🧘</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== SECCIÓN APRENDE ===== -->
+  <section id="sec-aprende" class="section-page active" aria-label="Aprende">
+    <div class="learn-tabs" role="tablist" aria-label="Subsecciones Aprende">
+      <button type="button" class="learn-tab active" role="tab" onclick="showLearn('ohm',this)">1. Ley de Ohm</button>
+      <button type="button" class="learn-tab" role="tab" onclick="showLearn('serie',this)">2. Serie</button>
+      <button type="button" class="learn-tab" role="tab" onclick="showLearn('paralelo',this)">3. Paralelo</button>
+      <button type="button" class="learn-tab" role="tab" onclick="showLearn('divisor',this)">4. Divisor de tensión</button>
+      <button type="button" class="learn-tab" role="tab" onclick="showLearn('req',this)">5. Resistencia equivalente</button>
+    </div>
+
+    <!-- ===== PANEL 1: LEY DE OHM ===== -->
+    <div class="learn-panel active" id="panel-ohm">
+      <div class="card">
+        <div class="section-header">
+          <span style="font-size:2rem">⚡</span>
+          <h2>Ley de Ohm — Circuito Simple</h2>
+        </div>
+        <div class="concept-box">
+          <strong>Concepto clave:</strong> V = I × R — La tensión es igual a la intensidad multiplicada por la resistencia.
+        </div>
+        <div style="overflow-x:auto;margin:12px 0 14px 0">
+          <table aria-label="Tabla resumen de tensión intensidad y resistencia" style="min-width:520px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;overflow:hidden">
+            <thead>
+              <tr style="background:var(--color-surface-2)">
+                <th style="padding:10px 12px;text-align:left">Magnitud</th>
+                <th style="padding:10px 12px;text-align:left">Símbolo</th>
+                <th style="padding:10px 12px;text-align:left">Unidad</th>
+                <th style="padding:10px 12px;text-align:left">Idea clave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:10px 12px"><strong style="color:var(--color-v)">Tensión</strong></td>
+                <td style="padding:10px 12px">V</td>
+                <td style="padding:10px 12px">voltio (V)</td>
+                <td style="padding:10px 12px">Es el empuje eléctrico que hace moverse a las cargas.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 12px"><strong style="color:var(--color-i)">Intensidad</strong></td>
+                <td style="padding:10px 12px">I</td>
+                <td style="padding:10px 12px">amperio (A)</td>
+                <td style="padding:10px 12px">Es la cantidad de corriente que circula por el circuito.</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 12px"><strong style="color:var(--color-r)">Resistencia</strong></td>
+                <td style="padding:10px 12px">R</td>
+                <td style="padding:10px 12px">ohmio (Ω)</td>
+                <td style="padding:10px 12px">Es la oposición al paso de la corriente.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="step-box" style="margin-bottom:10px">
+          <span class="step-num">V</span>
+          <strong>Tensión eléctrica</strong>: es la diferencia de potencial entre dos puntos de un circuito. Su unidad es el <strong>voltio (V)</strong> y representa la energía que empuja a las cargas eléctricas para que puedan moverse por el circuito.
+        </div>
+        <div class="step-box" style="margin-bottom:10px">
+          <span class="step-num">I</span>
+          <strong>Intensidad de corriente</strong>: es la cantidad de carga eléctrica que atraviesa un punto del circuito en un tiempo determinado. Su unidad es el <strong>amperio (A)</strong> y nos indica cuánto flujo de electrones está circulando.
+        </div>
+        <div class="step-box" style="margin-bottom:12px">
+          <span class="step-num">R</span>
+          <strong>Resistencia eléctrica</strong>: es la oposición que presenta un material o un componente al paso de la corriente. Su unidad es el <strong>ohmio (Ω)</strong> y condiciona cuánta corriente puede circular para una tensión dada.
+        </div>
+        <div class="formula-box" style="line-height:1.8;margin-bottom:14px">
+          <strong>Metáfora para entenderlo mejor:</strong><br>
+          - La <strong>tensión</strong> es como la <strong>presión del agua</strong> dentro de una tubería.<br>
+          - La <strong>intensidad</strong> es como la <strong>cantidad de agua que realmente circula</strong> por esa tubería.<br>
+          - La <strong>resistencia</strong> es como un <strong>estrechamiento, rozamiento u obstáculo</strong> que dificulta el paso del agua.<br>
+          Si hay mucha presión y poco obstáculo, circula más agua. Si hay poco empuje o mucho obstáculo, circula menos.
+        </div>
+
+        <!-- SVG CIRCUITO -->
+        <svg class="circuit-svg" width="100%" viewBox="0 0 400 180" id="svgOhm" aria-label="Circuito simple con batería, resistencia y bombilla">
+          <!-- Cables -->
+          <line x1="60" y1="50" x2="340" y2="50" stroke="#888" stroke-width="3"/>
+          <line x1="60" y1="130" x2="340" y2="130" stroke="#888" stroke-width="3"/>
+          <line x1="60" y1="50" x2="60" y2="130" stroke="#888" stroke-width="3"/>
+          <line x1="340" y1="50" x2="340" y2="130" stroke="#888" stroke-width="3"/>
+          <!-- Batería -->
+          <rect x="40" y="80" width="30" height="20" rx="4" fill="none" stroke="var(--color-v)" stroke-width="2.5"/>
+          <line x1="48" y1="76" x2="48" y2="84" stroke="var(--color-v)" stroke-width="2"/>
+          <line x1="62" y1="73" x2="62" y2="87" stroke="var(--color-v)" stroke-width="3"/>
+          <text x="55" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--color-v)">V</text>
+          <!-- Resistencia -->
+          <rect x="155" y="42" width="90" height="16" rx="5" fill="var(--color-r-light)" stroke="var(--color-r)" stroke-width="2.5"/>
+          <text x="200" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--color-r)">R</text>
+          <!-- Bombilla -->
+          <circle id="bulb" cx="340" cy="90" r="18" fill="rgba(255,235,120,0.3)" stroke="var(--color-v)" stroke-width="2.5"/>
+          <line x1="333" y1="97" x2="347" y2="83" stroke="var(--color-v)" stroke-width="1.5"/>
+          <line x1="333" y1="83" x2="347" y2="97" stroke="var(--color-v)" stroke-width="1.5"/>
+          <text x="340" y="119" text-anchor="middle" font-size="11" fill="var(--color-text-muted)">💡</text>
+          <!-- Flechas corriente animadas -->
+          <path id="arrowPath" d="M80,50 L320,50" stroke="var(--color-i)" stroke-width="2" stroke-dasharray="12 8" fill="none" opacity="0.7">
+            <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.2s" repeatCount="indefinite"/>
+          </path>
+          <text x="200" y="170" text-anchor="middle" font-size="12" fill="var(--color-i)">→ Flujo de corriente I</text>
+        </svg>
+
+        <!-- SLIDERS -->
+        <div class="slider-group">
+          <label for="ohmV"><span class="badge badge-v">V</span> Tensión</label>
+          <div class="slider-row">
+            <input type="range" id="ohmV" min="1" max="24" value="12" oninput="updateOhm()">
+            <span class="slider-val" id="ohmVval" style="color:var(--color-v)">12 V</span>
+          </div>
+        </div>
+        <div class="slider-group">
+          <label for="ohmR"><span class="badge badge-r">R</span> Resistencia</label>
+          <div class="slider-row">
+            <input type="range" id="ohmR" min="1" max="100" value="6" oninput="updateOhm()">
+            <span class="slider-val" id="ohmRval" style="color:var(--color-r)">6 Ω</span>
+          </div>
+        </div>
+        <div class="slider-group">
+          <label><span class="badge badge-i">I</span> Intensidad (calculada)</label>
+          <div class="slider-row">
+            <div style="flex:1;height:8px;background:var(--color-i-light);border-radius:20px;overflow:hidden">
+              <div id="ohmIbar" style="height:100%;background:var(--color-i);border-radius:20px;width:50%;transition:width 0.3s ease"></div>
+            </div>
+            <span class="slider-val" id="ohmIval" style="color:var(--color-i)">2.00 A</span>
+          </div>
+        </div>
+
+        <!-- TRIÁNGULO -->
+        <h3 style="margin-top:20px;margin-bottom:8px">🔺 Triángulo mnemotécnico</h3>
+        <p style="color:var(--color-text-muted);font-size:0.95rem">Pulsa sobre la letra que quieres calcular:</p>
+        <div class="triangle-wrap">
+          <svg width="180" height="150" viewBox="0 0 180 150" aria-label="Triángulo de la ley de Ohm">
+            <polygon points="90,10 170,140 10,140" fill="var(--color-v-light)" stroke="var(--color-v)" stroke-width="2"/>
+            <line x1="90" y1="82" x2="10" y2="140" stroke="var(--color-v)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <line x1="90" y1="82" x2="170" y2="140" stroke="var(--color-v)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <circle cx="90" cy="58" r="22" fill="var(--color-v)" style="cursor:pointer" onclick="ohmTriangle('V')" tabindex="0" role="button" aria-label="Calcular V">
+              <title>Calcular V</title></circle>
+            <text x="90" y="64" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff" style="pointer-events:none">V</text>
+            <circle cx="48" cy="118" r="22" fill="var(--color-i)" style="cursor:pointer" onclick="ohmTriangle('I')" tabindex="0" role="button" aria-label="Calcular I">
+              <title>Calcular I</title></circle>
+            <text x="48" y="124" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff" style="pointer-events:none">I</text>
+            <circle cx="132" cy="118" r="22" fill="var(--color-r)" style="cursor:pointer" onclick="ohmTriangle('R')" tabindex="0" role="button" aria-label="Calcular R">
+              <title>Calcular R</title></circle>
+            <text x="132" y="124" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff" style="pointer-events:none">R</text>
+          </svg>
+          <div class="triangle-formula" id="triangleFormula"></div>
+        </div>
+
+        <!-- QUÉ PASA SI -->
+        <h3 style="margin-top:16px;margin-bottom:8px">🤔 ¿Qué pasa si…?</h3>
+        <div class="que-pasa-box">
+          <p id="quePasaQ" style="font-weight:700">Pulsa el botón para ver un escenario.</p>
+          <div class="que-pasa-answer" id="quePasaA"></div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button type="button" class="btn-primary btn-sm" id="quePasaBtn" onclick="revealQuePasa()">👁️ Ver respuesta</button>
+            <button type="button" class="btn-check btn-sm" id="quePasaNextBtn" onclick="nextQuePasa()" style="display:none">➡️ Otra pregunta</button>
+          </div>
+        </div>
+
+        <!-- CALCULADORA -->
+        <div style="margin-top:16px">
+          <button type="button" class="btn-secondary" onclick="document.getElementById('calcOverlay').classList.add('open')">🧮 Abrir Calculadora</button>
+        </div>
+
+        <div class="concept-box" style="margin-top:20px">
+          <strong>Recuerda:</strong> La Ley de Ohm dice: <strong>V = I × R</strong><br>
+          Si sube la tensión → sube la corriente.<br>
+          Si sube la resistencia → baja la corriente.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL 2: SERIE ===== -->
+    <div class="learn-panel" id="panel-serie">
+      <div class="card">
+        <div class="section-header">
+          <span style="font-size:2rem">🔗</span>
+          <h2>Circuito en Serie</h2>
+        </div>
+        <div class="concept-box">
+          <strong>Concepto clave:</strong> En serie, la corriente es IGUAL en todos los puntos. La tensión se REPARTE entre las resistencias.
+        </div>
+
+        <svg class="circuit-svg" width="100%" viewBox="0 0 500 160" aria-label="Circuito en serie con 3 resistencias">
+          <line x1="30" y1="40" x2="470" y2="40" stroke="#888" stroke-width="3"/>
+          <line x1="30" y1="120" x2="470" y2="120" stroke="#888" stroke-width="3"/>
+          <line x1="30" y1="40" x2="30" y2="120" stroke="#888" stroke-width="3"/>
+          <line x1="470" y1="40" x2="470" y2="120" stroke="#888" stroke-width="3"/>
+          <!-- Batería -->
+          <rect x="14" y="72" width="24" height="16" rx="3" fill="none" stroke="var(--color-v)" stroke-width="2"/>
+          <text x="26" y="63" text-anchor="middle" font-size="11" fill="var(--color-v)" font-weight="bold">V</text>
+          <!-- R1 -->
+          <rect x="120" y="32" width="70" height="16" rx="5" fill="var(--color-r-light)" stroke="var(--color-r)" stroke-width="2"/>
+          <text x="155" y="27" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--color-r)">R1</text>
+          <rect id="v1bar" x="120" y="110" width="70" height="8" rx="3" fill="var(--color-v)" opacity="0.7"/>
+          <text id="v1lbl" x="155" y="108" text-anchor="middle" font-size="10" fill="var(--color-v)" font-weight="bold">V1</text>
+          <!-- R2 -->
+          <rect x="215" y="32" width="70" height="16" rx="5" fill="#f9e0df" stroke="#c0392b" stroke-width="2"/>
+          <text x="250" y="27" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">R2</text>
+          <rect id="v2bar" x="215" y="110" width="70" height="8" rx="3" fill="#c0392b" opacity="0.7"/>
+          <text id="v2lbl" x="250" y="108" text-anchor="middle" font-size="10" fill="#c0392b" font-weight="bold">V2</text>
+          <!-- R3 -->
+          <rect x="310" y="32" width="70" height="16" rx="5" fill="#fadbd8" stroke="#922b21" stroke-width="2"/>
+          <text x="345" y="27" text-anchor="middle" font-size="12" font-weight="bold" fill="#922b21">R3</text>
+          <rect id="v3bar" x="310" y="110" width="70" height="8" rx="3" fill="#922b21" opacity="0.7"/>
+          <text id="v3lbl" x="345" y="108" text-anchor="middle" font-size="10" fill="#922b21" font-weight="bold">V3</text>
+          <!-- Flecha corriente -->
+          <path d="M50,40 L440,40" stroke="var(--color-i)" stroke-width="2" stroke-dasharray="10,7" fill="none" opacity="0.6">
+            <animate attributeName="stroke-dashoffset" from="17" to="0" dur="1.5s" repeatCount="indefinite"/>
+          </path>
+          <text x="250" y="152" text-anchor="middle" font-size="11" fill="var(--color-i)">→ Misma I en todo el circuito</text>
+        </svg>
+
+        <div class="slider-group">
+          <label for="serieV"><span class="badge badge-v">V</span> Tensión total</label>
+          <div class="slider-row">
+            <input type="range" id="serieV" min="1" max="24" value="12" oninput="updateSerie()">
+            <span class="slider-val" id="serieVval" style="color:var(--color-v)">12 V</span>
+          </div>
+        </div>
+        <div class="slider-group">
+          <label for="serieR1"><span class="badge badge-r">R1</span> Resistencia 1</label>
+          <div class="slider-row">
+            <input type="range" id="serieR1" min="1" max="50" value="10" oninput="updateSerie()">
+            <span class="slider-val" id="serieR1val" style="color:var(--color-r)">10 Ω</span>
+          </div>
+        </div>
+        <div class="slider-group">
+          <label for="serieR2"><span class="badge badge-r">R2</span> Resistencia 2</label>
+          <div class="slider-row">
+            <input type="range" id="serieR2" min="1" max="50" value="6" oninput="updateSerie()">
+            <span class="slider-val" id="serieR2val" style="color:#c0392b">6 Ω</span>
+          </div>
+        </div>
+        <div class="slider-group">
+          <label for="serieR3"><span class="badge badge-r">R3</span> Resistencia 3</label>
+          <div class="slider-row">
+            <input type="range" id="serieR3" min="1" max="50" value="8" oninput="updateSerie()">
+            <span class="slider-val" id="serieR3val" style="color:#922b21">8 Ω</span>
+          </div>
+        </div>
+
+        <div id="serieSteps" style="margin-top:16px"></div>
+
+        <div class="concept-box" style="margin-top:12px">
+          <strong>En serie:</strong> la corriente es <strong>IGUAL</strong> en todos los puntos.<br>
+          La tensión se <strong>REPARTE</strong> entre las resistencias.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL 3: PARALELO ===== -->
+    <div class="learn-panel" id="panel-paralelo">
+      <div class="card">
+        <div class="section-header">
+          <span style="font-size:2rem">⚡</span>
+          <h2>Circuito en Paralelo</h2>
+        </div>
+        <div class="concept-box">
+          <strong>Concepto clave:</strong> En paralelo, la tensión es IGUAL en todas las ramas. La corriente se REPARTE entre ellas.
+        </div>
+
+        <svg class="circuit-svg" width="100%" viewBox="0 0 420 200" id="svgParalelo" aria-label="Circuito en paralelo">
+          <!-- Cables principales -->
+          <line x1="30" y1="30" x2="390" y2="30" stroke="#888" stroke-width="3"/>
+          <line x1="30" y1="170" x2="390" y2="170" stroke="#888" stroke-width="3"/>
+          <line x1="30" y1="30" x2="30" y2="170" stroke="#888" stroke-width="3"/>
+          <!-- Batería -->
+          <rect x="14" y="92" width="24" height="16" rx="3" fill="none" stroke="var(--color-v)" stroke-width="2"/>
+          <text x="26" y="88" text-anchor="middle" font-size="11" fill="var(--color-v)" font-weight="bold">V</text>
+          <!-- Ramas dinámicas se renderizan por JS -->
+          <g id="ramasGroup"></g>
+        </svg>
+
+        <div style="margin-bottom:12px">
+          <strong>Número de ramas:</strong>
+          <div class="ramas-btns">
+            <button type="button" class="rama-btn active" onclick="setRamas(1,this)">1 rama</button>
+            <button type="button" class="rama-btn" onclick="setRamas(2,this)">2 ramas</button>
+            <button type="button" class="rama-btn" onclick="setRamas(3,this)">3 ramas</button>
+          </div>
+        </div>
+        <div class="slider-group">
+          <label for="parV"><span class="badge badge-v">V</span> Tensión</label>
+          <div class="slider-row">
+            <input type="range" id="parV" min="1" max="24" value="12" oninput="updateParalelo()">
+            <span class="slider-val" id="parVval" style="color:var(--color-v)">12 V</span>
+          </div>
+        </div>
+        <div class="slider-group">
+          <label for="parR"><span class="badge badge-r">R</span> Resistencia de cada rama</label>
+          <div class="slider-row">
+            <input type="range" id="parR" min="10" max="100" value="60" oninput="updateParalelo()">
+            <span class="slider-val" id="parRval" style="color:var(--color-r)">60 Ω</span>
+          </div>
+        </div>
+        <div id="parSteps" style="margin-top:16px"></div>
+
+        <button type="button" class="collapsible-btn" onclick="toggleCollapsible(this)" style="margin-top:12px">
+          ❓ ¿Y si las resistencias no son iguales? ▼
+        </button>
+        <div class="collapsible-content">
+          <strong>Fórmula general:</strong>
+          <div class="formula-box" style="margin:8px 0">1/R<sub>eq</sub> = 1/R1 + 1/R2 + 1/R3 + …</div>
+          <p>Para 2 resistencias diferentes: R<sub>eq</sub> = (R1 × R2) / (R1 + R2)</p>
+          <p style="color:var(--color-text-muted);font-size:0.9rem;margin-top:6px">Se estudiará en detalle en cursos superiores.</p>
+        </div>
+
+        <div class="concept-box" style="margin-top:12px">
+          Con N ramas iguales: <strong>R<sub>eq</sub> = R ÷ N</strong><br>
+          Más ramas → menos resistencia total → más corriente total.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL 4: DIVISOR ===== -->
+    <div class="learn-panel" id="panel-divisor">
+      <div class="card">
+        <div class="section-header">
+          <span style="font-size:2rem">🔌</span>
+          <h2>Divisor de Tensión</h2>
+        </div>
+        <div class="concept-box">
+          Tienes una pila de 9 V pero tu LED necesita 3 V. ¿Cómo consigues exactamente los voltios que necesitas? <strong>Con un divisor de tensión.</strong>
+        </div>
+
+        <svg class="circuit-svg" width="100%" viewBox="0 0 320 220" aria-label="Divisor de tensión">
+          <line x1="40" y1="20" x2="280" y2="20" stroke="#888" stroke-width="3"/>
+          <line x1="40" y1="200" x2="280" y2="200" stroke="#888" stroke-width="3"/>
+          <line x1="40" y1="20" x2="40" y2="200" stroke="#888" stroke-width="3"/>
+          <!-- Fuente -->
+          <rect x="24" y="100" width="24" height="20" rx="3" fill="none" stroke="var(--color-v)" stroke-width="2"/>
+          <text x="36" y="95" text-anchor="middle" font-size="11" fill="var(--color-v)" font-weight="bold">Vin</text>
+          <!-- R1 -->
+          <rect x="230" y="30" width="50" height="60" rx="6" fill="var(--color-r-light)" stroke="var(--color-r)" stroke-width="2"/>
+          <text x="255" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--color-r)">R1</text>
+          <!-- R2 -->
+          <rect x="230" y="110" width="50" height="60" rx="6" fill="#fce4e4" stroke="#c0392b" stroke-width="2"/>
+          <text x="255" y="145" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">R2</text>
+          <!-- Vout -->
+          <line x1="280" y1="110" x2="310" y2="110" stroke="var(--color-ok)" stroke-width="2" stroke-dasharray="4,3"/>
+          <line x1="280" y1="170" x2="310" y2="170" stroke="var(--color-ok)" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="312" y="144" font-size="13" font-weight="bold" fill="var(--color-ok)">Vout</text>
+          <!-- Barra proporcional -->
+          <rect x="200" y="30" width="16" height="140" rx="4" fill="var(--color-i-light)" stroke="var(--color-i)" stroke-width="1"/>
+          <rect id="divBar" x="200" y="100" width="16" height="70" rx="0" fill="var(--color-ok)" opacity="0.7"/>
+          <text x="208" y="25" text-anchor="middle" font-size="9" fill="var(--color-text-muted)">Vin</text>
+          <text x="208" y="185" text-anchor="middle" font-size="9" fill="var(--color-ok)">Vout</text>
+        </svg>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px">
+          <div>
+            <label style="font-weight:700;display:block;margin-bottom:4px"><span class="badge badge-v">Vin</span> Tensión entrada</label>
+            <div class="slider-row"><input type="range" id="divVin" min="1" max="24" value="9" oninput="updateDivisor()"><span class="slider-val" id="divVinVal" style="color:var(--color-v)">9 V</span></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+          <div style="flex:1">
+            <label style="font-weight:700;display:block;margin-bottom:4px"><span class="badge badge-r">R1</span></label>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="number" id="divR1" min="1" max="10000" value="6000" style="width:90px" oninput="updateDivisor()">
+              <select id="divR1unit" onchange="updateDivisor()"><option value="1">Ω</option><option value="1000" selected>kΩ</option></select>
+              <span id="divR1disp" style="color:var(--color-r);font-weight:700">6 kΩ</span>
+            </div>
+          </div>
+          <div style="flex:1">
+            <label style="font-weight:700;display:block;margin-bottom:4px"><span class="badge badge-r">R2</span></label>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="number" id="divR2" min="1" max="10000" value="3000" style="width:90px" oninput="updateDivisor()">
+              <select id="divR2unit" onchange="updateDivisor()"><option value="1">Ω</option><option value="1000" selected>kΩ</option></select>
+              <span id="divR2disp" style="color:#c0392b;font-weight:700">3 kΩ</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="divSteps" style="margin-top:12px"></div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-check btn-sm" onclick="divIgualR()">⚖️ Igualar R1 = R2</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="toggleDesigner()">🎛️ Modo diseñador</button>
+        </div>
+        <div id="divDesigner" class="designer-section" style="display:none;margin-top:12px">
+          <h4 style="margin-bottom:8px">🎛️ Modo diseñador — Calcular R1</h4>
+          <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px">
+            <div><label style="font-size:0.9rem;font-weight:700">Vin deseado (V)</label><input type="number" id="desVin" value="12" min="1" max="24" style="width:80px;display:block;margin-top:4px"></div>
+            <div><label style="font-size:0.9rem;font-weight:700">Vout deseado (V)</label><input type="number" id="desVout" value="5" min="1" max="24" style="width:80px;display:block;margin-top:4px"></div>
+            <div><label style="font-size:0.9rem;font-weight:700">R2 (Ω)</label><input type="number" id="desR2" value="4700" style="width:90px;display:block;margin-top:4px"></div>
+            <button type="button" class="btn-primary btn-sm" onclick="calcDesigner()">Calcular</button>
+          </div>
+          <div id="desResult"></div>
+        </div>
+
+        <div style="display:flex;gap:16px;margin-top:16px;flex-wrap:wrap">
+          <div style="text-align:center"><div style="font-size:1.8rem">🎚️</div><div style="font-size:0.85rem;color:var(--color-text-muted)">Potenciómetro<br>de volumen</div></div>
+          <div style="text-align:center"><div style="font-size:1.8rem">🌡️</div><div style="font-size:0.85rem;color:var(--color-text-muted)">Sensor NTC<br>(temperatura)</div></div>
+          <div style="text-align:center"><div style="font-size:1.8rem">🔌</div><div style="font-size:0.85rem;color:var(--color-text-muted)">Adaptación<br>de señal</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL 5: R. EQUIVALENTE ===== -->
+    <div class="learn-panel" id="panel-req">
+      <div class="card">
+        <div class="section-header">
+          <span style="font-size:2rem">🔧</span>
+          <h2>Resistencia equivalente</h2>
+        </div>
+        <div class="concept-box">
+          La resistencia equivalente sustituye varias resistencias por una sola que se comporta igual. <strong>En un circuito mixto conviene seguir siempre el mismo orden:</strong> primero se calcula el grupo de resistencias en paralelo, después se suma la resistencia que esté en serie con ese grupo y, por último, se obtiene la <strong>resistencia equivalente total</strong> del circuito.
+        </div>
+        <div class="formula-box" style="margin:12px 0 16px 0;line-height:1.8">
+          <strong>Cómo se piensa antes de aplicar la fórmula:</strong>
+          <p style="margin:10px 0 8px 0">Antes de calcular, no conviene lanzarse directamente a la fórmula. Primero hay que <strong>mirar la forma del circuito</strong> y separar qué resistencias están en <strong>paralelo</strong> y cuáles están en <strong>serie</strong>. En un circuito mixto, el error más frecuente es sumar todas las resistencias sin analizar el dibujo. Por eso, primero se resuelve el bloque en paralelo y después se añade la parte en serie.</p>
+          <strong>Pasos recomendados para resolver un circuito mixto:</strong>
+          <ol style="margin:10px 0 0 18px;padding:0">
+            <li><strong>Observa el circuito</strong> y localiza qué resistencias forman el grupo en paralelo.</li>
+            <li><strong>Cuenta las ramas del paralelo</strong> y comprueba si las resistencias de esas ramas son iguales.</li>
+            <li><strong>Calcula la resistencia equivalente del paralelo</strong>. Si todas las ramas son iguales: R<sub>par</sub> = R / n.</li>
+            <li><strong>Suma las resistencias en serie</strong>: R<sub>eq</sub> = R<sub>serie</sub> + R<sub>par</sub>.</li>
+            <li>El resultado final es la <strong>resistencia equivalente total</strong> del circuito.</li>
+          </ol>
+        </div>
+
+        <div class="req-tabs">
+          <button type="button" class="req-tab active" onclick="showReqTab('serie',this)">A — Serie</button>
+          <button type="button" class="req-tab" onclick="showReqTab('par',this)">B — Paralelo igual</button>
+          <button type="button" class="req-tab" onclick="showReqTab('mix',this)">C — Mixto</button>
+        </div>
+
+        <!-- MODO A -->
+        <div class="req-panel active" id="req-serie">
+          <p style="margin-bottom:12px;color:var(--color-text-muted)">Ajusta R1–R4 y observa cómo se suman para dar R<sub>eq</sub>.</p>
+          <div id="reqSerieSliders"></div>
+          <div id="reqSerieResult" style="margin-top:12px"></div>
+        </div>
+
+        <!-- MODO B -->
+        <div class="req-panel" id="req-par">
+          <p style="margin-bottom:10px;color:var(--color-text-muted)">Si todas las resistencias en paralelo son iguales, primero cuenta las ramas y después aplica la fórmula R<sub>eq</sub> = R / n.</p>
+          <div class="slider-group">
+            <label for="reqParR"><span class="badge badge-r">R</span> Resistencia por rama</label>
+            <div class="slider-row"><input type="range" id="reqParR" min="10" max="100" value="40" oninput="updateReqPar()"><span class="slider-val" id="reqParRval" style="color:var(--color-r)">40 Ω</span></div>
+          </div>
+          <div style="margin-bottom:12px">
+            <strong>Número de ramas:</strong>
+            <div class="ramas-btns" style="margin-top:6px">
+              <button type="button" class="rama-btn active" onclick="setReqRamas(2,this)">2</button>
+              <button type="button" class="rama-btn" onclick="setReqRamas(3,this)">3</button>
+              <button type="button" class="rama-btn" onclick="setReqRamas(4,this)">4</button>
+            </div>
+          </div>
+          <div id="reqParResult"></div>
+        </div>
+
+        <!-- MODO C -->
+        <div class="req-panel" id="req-mix">
+          <p style="margin-bottom:10px;color:var(--color-text-muted)">Esquema: R1 en serie con un grupo de resistencias iguales conectadas en paralelo. Primero se calcula el paralelo y después se suma R1.</p>
+          <div style="margin-bottom:12px">
+            <strong>Ramas en paralelo:</strong>
+            <div class="ramas-btns" style="margin-top:6px">
+              <button type="button" class="rama-btn active" onclick="setMixRamas(2,this)">2</button>
+              <button type="button" class="rama-btn" onclick="setMixRamas(3,this)">3</button>
+              <button type="button" class="rama-btn" onclick="setMixRamas(4,this)">4</button>
+            </div>
+          </div>
+          <svg class="circuit-svg" width="100%" viewBox="0 0 420 170" aria-label="Circuito mixto con ramas en paralelo iguales">
+            <line x1="20" y1="85" x2="80" y2="85" stroke="#888" stroke-width="2.5"/>
+            <rect x="80" y="77" width="60" height="16" rx="5" fill="var(--color-r-light)" stroke="var(--color-r)" stroke-width="2"/>
+            <text x="110" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--color-r)">R1</text>
+            <line x1="140" y1="85" x2="185" y2="85" stroke="#888" stroke-width="2.5"/>
+            <line x1="185" y1="35" x2="185" y2="135" stroke="#888" stroke-width="2"/>
+            <line x1="320" y1="35" x2="320" y2="135" stroke="#888" stroke-width="2"/>
+            <g id="mixBranchesSvg"></g>
+            <line x1="320" y1="85" x2="390" y2="85" stroke="#888" stroke-width="2.5"/>
+          </svg>
+          <div class="slider-group"><label for="mixR1"><span class="badge badge-r">R1</span> Resistencia en serie</label><div class="slider-row"><input type="range" id="mixR1" min="1" max="50" value="10" oninput="updateMix()"><span class="slider-val" id="mixR1v" style="color:var(--color-r)">10 Ω</span></div></div>
+          <div class="slider-group"><label for="mixRp"><span class="badge badge-r">R</span> Resistencia de cada rama en paralelo</label><div class="slider-row"><input type="range" id="mixRp" min="1" max="50" value="20" oninput="updateMix()"><span class="slider-val" id="mixRpv" style="color:#c0392b">20 Ω</span></div></div>
+          <div id="mixResult" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== SECCIÓN PRACTICA ===== -->
+  <section id="sec-practica" class="section-page" aria-label="Práctica">
+    <div class="card">
+      <h2 style="margin-bottom:12px">✏️ Práctica guiada</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:14px">Cada bloque incluye <strong>5 ejercicios con dificultad creciente</strong>. Los valores cambian automáticamente en cada nuevo ejercicio para que el alumnado no reciba siempre los mismos datos.</p>
+      <div class="concept-box" style="margin-bottom:14px"><strong>Importante:</strong> usa el formato español de decimales, es decir, <strong>coma</strong> en lugar de punto cuando escribas resultados decimales. En los ejercicios, los resultados se consideran <strong>redondeados a 2 decimales</strong>.</div>
+      <div class="practice-tabs" role="tablist" aria-label="Bloques de práctica">
+        <button type="button" class="practice-tab active" onclick="showPracticeBlock('ohm',this)">⚡ Ohm</button>
+        <button type="button" class="practice-tab" onclick="showPracticeBlock('serie',this)">🔗 Serie</button>
+        <button type="button" class="practice-tab" onclick="showPracticeBlock('paralelo',this)">⚡ Paralelo</button>
+        <button type="button" class="practice-tab" onclick="showPracticeBlock('divisor',this)">🔌 Divisor</button>
+      </div>
+      <div class="practice-shell">
+        <div class="practice-head">
+          <div class="practice-meta">
+            <span class="practice-chip">Bloque: <strong id="practiceBlockName">Ley de Ohm</strong></span>
+            <span class="practice-chip">Ejercicio <strong id="practiceIndex">1</strong> / 5</span>
+          </div>
+          <div class="practice-levels" role="tablist" aria-label="Niveles de práctica">
+            <button class="practice-level active" id="pl1" onclick="setPracticeLevel(1)" type="button" aria-label="Ir al nivel 1">Nivel 1</button>
+            <button class="practice-level" id="pl2" onclick="setPracticeLevel(2)" type="button" aria-label="Ir al nivel 2">Nivel 2</button>
+            <button class="practice-level" id="pl3" onclick="setPracticeLevel(3)" type="button" aria-label="Ir al nivel 3">Nivel 3</button>
+            <button class="practice-level" id="pl4" onclick="setPracticeLevel(4)" type="button" aria-label="Ir al nivel 4">Nivel 4</button>
+            <button class="practice-level" id="pl5" onclick="setPracticeLevel(5)" type="button" aria-label="Ir al nivel 5">Nivel 5</button>
+          </div>
+        </div>
+        <div class="practice-card">
+          <div class="practice-help" id="practiceHelp"></div>
+          <div class="practice-statement" id="practiceStatement"></div>
+          <div class="practice-grid" id="practiceInputs"></div>
+          <div class="practice-actions">
+            <button class="btn-secondary" onclick="prevPracticeLevel()" type="button">⬅ Nivel anterior</button>
+            <button class="btn-primary" onclick="regenPracticeSameLevel()" type="button">🎲 Mismo nivel, otros valores</button>
+            <button class="btn-secondary" onclick="nextPracticeLevel()" type="button">Nivel siguiente ➡</button>
+          </div>
+          <div class="practice-actions" style="margin-top:10px">
+            <button class="btn-check" onclick="checkPracticeAnswer()" type="button">✅ Comprobar</button>
+            <button class="btn-secondary" onclick="showPracticeSolution()" type="button">👁️ Ver solución</button>
+            <button type="button" class="btn-secondary" onclick="document.getElementById('calcOverlay').classList.add('open')" title="Calculadora para los cálculos del ejercicio">🧮 Calculadora</button>
+          </div>
+          <p style="font-size:0.82rem;color:var(--color-text-muted);margin-top:6px">
+            💡 Puedes usar la calculadora para hacer los cálculos. Introduce tú mismo el resultado final.
+          </p>
+          <div class="practice-feedback" id="practiceFeedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN TEST ===== -->
+  <section id="sec-test" class="section-page" aria-label="Test de recuperación">
+    <div class="card">
+      <h2 style="margin-bottom:6px">📝 Test de Recuperación</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:16px;font-size:0.93rem">
+        Banco de 120 preguntas · <strong>30 preguntas fijas</strong>: 10 del bloque de Ohm y el resto repartido a partes iguales entre Serie, Paralelo y Divisor · <strong>60 s por pregunta</strong> · Penalización: <strong>+1 acierto / −⅓ fallo / 0 en blanco</strong> · Nota 0–10
+      </p>
+
+      <!-- AVISO ANTI-IA -->
+      <div class="anti-ai-banner">
+        <span class="ai-icon">🚫</span>
+        <div class="ai-text">
+          <strong>Prohibido el uso de IA durante el test</strong>
+          No uses ChatGPT, Copilot, Gemini ni ninguna IA para responder. Cada pregunta dispone de 60 segundos y el examen presenta siempre las preguntas en orden aleatorio. El examen incluye
+          distractores diseñados para detectar respuestas generadas por IA. Recuerda que las
+          respuestas incorrectas restan <strong>⅓ del valor de una correcta</strong>:
+          si no sabes la respuesta, es mejor <em>dejarla en blanco</em> que adivinar.
+          En el móvil, desactiva los asistentes de voz (Siri, Google Assistant) antes de empezar.
+        </div>
+      </div>
+      <div class="exam-browser-tip">
+        <strong>Recomendado para Brave o Chrome</strong>
+        Usa este examen en Google Chrome o Brave, preferiblemente en ordenador. Al comenzar se solicitará pantalla completa y se ocultarán la navegación y los contenidos teóricos.
+      </div>
+
+      <div class="exam-meta-grid">
+        <div class="exam-field">
+          <label for="examStudentName">Nombre y apellidos</label>
+          <input id="examStudentName" type="text" placeholder="Ej.: Ana García López" autocomplete="off" />
+        </div>
+        <div class="exam-field">
+          <label for="examCourse">Curso</label>
+          <input id="examCourse" type="text" value="1º CFGB" readonly />
+        </div>
+        <div class="exam-field">
+          <label for="examModule">Módulo</label>
+          <input id="examModule" type="text" value="Equipos Eléctricos y Electrónicos" readonly />
+        </div>
+      </div>
+      <div id="examAlert" class="exam-alert"></div>
+
+      <!-- ── SETUP ── -->
+      <div id="testSetup" class="test-setup">
+        <div class="test-filter-row" style="flex-wrap:wrap;gap:8px;justify-content:center">
+          <span class="test-count-badge">📝 30 preguntas fijas</span>
+          <span class="test-count-badge">⚡ Ohm: 10 · 🔗 Serie: 7 · ⚡ Paralelo: 7 · 🔌 Divisor: 6</span>
+          <span class="test-count-badge">🔀 Orden siempre aleatorio</span>
+          <span class="test-count-badge">⏱ 60 s / pregunta</span>
+          <span class="test-count-badge">💡 Todos los tipos y niveles</span>
+          <span class="test-count-badge">➕1 acierto · −⅓ fallo · 0 en blanco</span>
+        </div>
+        <div class="test-start-row" style="justify-content:center;margin-top:16px">
+          <!-- Estado de desbloqueo del test -->
+          <div id="testUnlockInfo" style="
+            margin:0 auto 12px; max-width:520px; padding:10px 16px;
+            border-radius:var(--radius); background:var(--color-surface);
+            border:2px solid var(--color-border); font-size:0.93rem; text-align:center; line-height:1.5;">
+            🔒 Supera el <strong>nivel 4</strong> de práctica en todos los bloques para desbloquear el test.<br>
+            <span style="font-size:0.88em;color:var(--color-text-muted)">Pendiente: <strong>Ohm</strong> (0/4) &nbsp;·&nbsp; <strong>Serie</strong> (0/4) &nbsp;·&nbsp; <strong>Paralelo</strong> (0/4) &nbsp;·&nbsp; <strong>Divisor</strong> (0/4)</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+            <button type="button" class="btn-primary" id="btnStartTest"
+                    onclick="startTest()" disabled
+                    style="opacity:0.45;cursor:not-allowed"
+                    title="Supera el nivel 4 de práctica en los 4 bloques para desbloquear el test">
+              🔒 Empezar test
+            </button>
+            <span id="testUnlockBadge" style="
+              display:none; align-items:center; gap:6px;
+              background:var(--color-ok-light); color:var(--color-ok);
+              border-radius:999px; padding:5px 16px; font-size:0.92rem; font-weight:700;
+              border:2px solid var(--color-ok);">
+              🎉 Test de recuperación activado
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PREGUNTA ACTIVA ── -->
+      <div id="testActive" style="display:none">
+        <div class="test-meta-row">
+          <span id="testProgTxt" style="font-weight:700">Pregunta 1 de 10</span>
+          <div class="score-live">
+            <span class="s-ok"   id="tSOk">0 ✓</span>
+            <span class="s-fail" id="tSFail">0 ✗</span>
+            <span style="color:var(--color-text-muted)">0 —</span>
+            <span class="s-nota" id="tSNota">Nota: 0.0</span>
+            <span class="focus-counter" id="focusCounter" style="display:none">⚠️ Foco: 0</span>
+            <span class="fullscreen-badge" id="fullscreenBadge" style="display:none">🖥️ Pantalla completa</span>
+            <span class="test-timer" id="testTimer" style="display:none">⏱ --</span>
+          </div>
+        </div>
+        <div class="progress-bar-wrap" style="margin-bottom:14px">
+          <div class="progress-bar" id="testProgBar" style="width:0%"></div>
+        </div>
+
+        <div class="test-question-card">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap">
+            <span id="tBadgeBloque" class="test-bloque-badge"></span>
+            <span id="tBadgeNivel" class="nivel-badge"></span>
+            <span id="tBadgeTipo" style="font-size:0.78rem;color:var(--color-text-muted)"></span>
+            <span id="tBadgeId"   style="font-size:0.78rem;color:var(--color-text-muted);margin-left:auto">ID #<span id="tIdNum"></span></span>
+          </div>
+          <div class="test-enunciado" id="testEnunciado"></div>
+          <div class="test-options"  id="testOptions"></div>
+          <div id="testExplanation"  style="display:none" class="test-explanation"></div>
+        </div>
+
+        <div class="test-nav-row">
+          <button type="button" class="btn-secondary btn-sm" onclick="abandonTest()">✕ Abandonar</button>
+          <button type="button" class="btn-blank" id="btnBlank" onclick="answerBlank()">⬜ Dejar en blanco</button>
+          <button type="button" class="btn-secondary" id="btnTc" onclick="document.getElementById('calcOverlay').classList.add('open')" title="Calculadora sin penalización">🧮 Calculadora</button>
+          <button type="button" class="btn-primary" id="btnNextQ" onclick="nextQuestion()" style="display:none">Siguiente →</button>
+        </div>
+      </div>
+
+      <!-- ── RESULTADOS ── -->
+      <div id="testResults" style="display:none">
+        <div class="print-header">
+          <h2>Resultado del test de Electricidad</h2>
+          <div class="print-grid">
+            <div><strong>Alumno/a:</strong> <span id="printStudentName"></span></div>
+            <div><strong>Curso:</strong> <span id="printCourse"></span></div>
+            <div><strong>Fecha:</strong> <span id="printDate"></span></div>
+            <div><strong>Nota:</strong> <span id="printGrade"></span></div>
+            <div><strong>Salidas del examen:</strong> <span id="printFocusIncidents"></span></div>
+            <div><strong>Código del intento:</strong> <span id="printAttemptCode"></span></div>
+          </div>
+        </div>
+        <div class="test-result-card">
+          <div class="result-nota-big" id="resNota">—</div>
+          <div class="result-raw"     id="resRaw"></div>
+          <div class="result-msg"     id="resMsg"></div>
+          <div class="result-formula-box" id="resFormula"></div>
+          <div class="result-breakdown" id="resBreakdown"></div>
+          <div class="block-table-wrap">
+            <table class="block-table" aria-label="Resumen por bloques">
+              <thead>
+                <tr>
+                  <th>Bloque</th>
+                  <th>Aciertos</th>
+                  <th>Fallos</th>
+                  <th>Blanco</th>
+                  <th>Puntos</th>
+                  <th>Nota</th>
+                </tr>
+              </thead>
+              <tbody id="resBlockTableBody"></tbody>
+            </table>
+          </div>
+          <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="btn-primary"   onclick="restartSameConfig()">🔄 Repetir configuración</button>
+            <button type="button" class="btn-secondary" onclick="showSetup()">⚙️ Nueva configuración</button>
+            <button type="button" class="btn-primary" id="btnPrintPdf" onclick="printResultPdf()">🖨️ Imprimir / Guardar PDF</button>
+          </div>
+        </div>
+        <details style="margin-top:14px">
+          <summary style="cursor:pointer;font-weight:700;color:var(--color-text-muted);padding:8px 0">
+            📋 Ver detalle de respuestas
+          </summary>
+          <div id="resHistory" style="margin-top:8px"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Módulo:</strong> Equipos Eléctricos y Electrónicos &nbsp;|&nbsp; <strong>Nivel:</strong> 1º CFGB — Electricidad y Electrónica</p>
+  <p>Material de recuperación — 1ª Evaluación &nbsp;|&nbsp; Curso escolar 2025-2026</p>
+</footer>
+
+<script>
+// ============ NAVEGACIÓN ============
+function showSection(id, btn) {
+  document.querySelectorAll('.section-page').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  document.getElementById('sec-' + id).classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected','true');
+}
+function showLearn(id, btn) {
+  document.querySelectorAll('.learn-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.learn-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============ MODO OSCURO ============
+let darkMode = false;
+document.getElementById('themeToggle').addEventListener('click', () => {
+  darkMode = !darkMode;
+  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+  document.getElementById('themeToggle').textContent = darkMode ? '☀️' : '🌙';
+});
+
+// ============ MODO TRANQUILO ============
+let quietMode = false;
+document.getElementById('quietToggle').addEventListener('click', () => {
+  quietMode = !quietMode;
+  document.body.classList.toggle('reduced-ui', quietMode);
+  document.getElementById('quietToggle').style.background = quietMode ? 'var(--color-ok-light)' : '';
+});
+
+// ============ CALCULADORA ============
+let calcExpr = '';
+function calcOp(v) {
+  if (calcExpr === '0' && /\d/.test(v)) calcExpr = v;
+  else calcExpr += v;
+  document.getElementById('calcDisplay').textContent = calcExpr;
+}
+function calcClear() { calcExpr = ''; document.getElementById('calcDisplay').textContent = '0'; }
+function calcEqual() {
+  try {
+    let result = Function('"use strict"; return (' + calcExpr + ')')();
+    calcExpr = '' + (Math.round(result * 1e6) / 1e6);
+    document.getElementById('calcDisplay').textContent = calcExpr;
+  } catch(e) { document.getElementById('calcDisplay').textContent = 'Error'; calcExpr = ''; }
+}
+
+// ============ OHM ============
+function updateOhm() {
+  const V = +document.getElementById('ohmV').value;
+  const R = +document.getElementById('ohmR').value;
+  const I = V / R;
+  document.getElementById('ohmVval').textContent = V + ' V';
+  document.getElementById('ohmRval').textContent = R + ' Ω';
+  document.getElementById('ohmIval').textContent = I.toFixed(2) + ' A';
+  const pct = Math.min(100, (I / (24)) * 100);
+  document.getElementById('ohmIbar').style.width = pct + '%';
+  // Brillo bombilla
+  const bulb = document.getElementById('bulb');
+  const brightness = Math.min(1, I / 5);
+  bulb.style.fill = `rgba(255,235,${Math.round(80 + 120 * brightness)},${0.2 + 0.7 * brightness})`;
+}
+updateOhm();
+
+// TRIÁNGULO
+function ohmTriangle(letter) {
+  const formulaMap = {
+    'V': { formula: 'V = I × R', color: 'var(--color-v)' },
+    'I': { formula: 'I = V / R', color: 'var(--color-i)' },
+    'R': { formula: 'R = V / I', color: 'var(--color-r)' }
+  };
+  const f = formulaMap[letter];
+  const box = document.getElementById('triangleFormula');
+  box.innerHTML = `<div class="formula-box" style="border-color:${f.color};color:${f.color}">${f.formula}</div>`;
+}
+
+// QUÉ PASA SI
+const quePasaData = [
+  { q: '¿Si doblas la tensión (V×2), qué pasa con la intensidad?', a: 'La intensidad también se duplica. Si V sube → I sube proporcionalmente (I = V/R, R no cambia).' },
+  { q: '¿Si aumentas la resistencia, sube o baja la corriente?', a: 'La corriente baja. A más resistencia → menos corriente: I = V/R. La resistencia "frena" el flujo.' },
+  { q: '¿Si la resistencia es 0 Ω, qué ocurre?', a: '¡CORTOCIRCUITO! La corriente sería infinita. En la práctica, la fuente no puede suministrar esa corriente y se produce un peligroso calentamiento. Por eso hay fusibles.' },
+  { q: '¿Si la tensión es 0 V, qué ocurre?', a: 'La corriente es 0 A. Sin diferencia de potencial no hay flujo de electrones. El circuito está "apagado".' }
+];
+let quePasaIdx = 0;
+function nextQuePasa() {
+  quePasaIdx = (quePasaIdx + 1) % quePasaData.length;
+  document.getElementById('quePasaQ').textContent = quePasaData[quePasaIdx].q;
+  document.getElementById('quePasaA').style.display = 'none';
+  document.getElementById('quePasaBtn').style.display = 'inline-block';
+  document.getElementById('quePasaNextBtn').style.display = 'none';
+  document.getElementById('quePasaBtn').focus();
+}
+function revealQuePasa() {
+  document.getElementById('quePasaA').textContent = quePasaData[quePasaIdx].a;
+  document.getElementById('quePasaA').style.display = 'block';
+  document.getElementById('quePasaBtn').style.display = 'none';
+  document.getElementById('quePasaNextBtn').style.display = 'inline-block';
+}
+// Inicializar
+quePasaIdx = 0;
+document.getElementById('quePasaQ').textContent = quePasaData[0].q;
+document.getElementById('quePasaA').style.display = 'none';
+document.getElementById('quePasaBtn').style.display = 'inline-block';
+document.getElementById('quePasaNextBtn').style.display = 'none';
+
+// ============ SERIE ============
+function updateSerie() {
+  const V = +document.getElementById('serieV').value;
+  const R1 = +document.getElementById('serieR1').value;
+  const R2 = +document.getElementById('serieR2').value;
+  const R3 = +document.getElementById('serieR3').value;
+  document.getElementById('serieVval').textContent = V + ' V';
+  document.getElementById('serieR1val').textContent = R1 + ' Ω';
+  document.getElementById('serieR2val').textContent = R2 + ' Ω';
+  document.getElementById('serieR3val').textContent = R3 + ' Ω';
+  const Rt = R1 + R2 + R3;
+  const I = V / Rt;
+  const V1 = I * R1, V2 = I * R2, V3 = I * R3;
+  // Barras proporcionales
+  const maxV = Math.max(V1, V2, V3, 1);
+  document.getElementById('v1bar').setAttribute('width', Math.max(4, (V1/V)*70));
+  document.getElementById('v2bar').setAttribute('width', Math.max(4, (V2/V)*70));
+  document.getElementById('v3bar').setAttribute('width', Math.max(4, (V3/V)*70));
+  document.getElementById('v1lbl').textContent = V1.toFixed(1)+'V';
+  document.getElementById('v2lbl').textContent = V2.toFixed(1)+'V';
+  document.getElementById('v3lbl').textContent = V3.toFixed(1)+'V';
+  document.getElementById('serieSteps').innerHTML = `
+    <div class="step-box"><span class="step-num">Paso 1</span> R<sub>total</sub> = R1 + R2 + R3 = ${R1} + ${R2} + ${R3} = <strong>${Rt} Ω</strong></div>
+    <div class="step-box"><span class="step-num">Paso 2</span> I = V / R<sub>total</sub> = ${V} / ${Rt} = <strong style="color:var(--color-i)">${I.toFixed(3)} A</strong></div>
+    <div class="step-box"><span class="step-num">Paso 3</span>
+      V1 = I × R1 = <strong style="color:var(--color-v)">${V1.toFixed(2)} V</strong> &nbsp;
+      V2 = I × R2 = <strong style="color:var(--color-v)">${V2.toFixed(2)} V</strong> &nbsp;
+      V3 = I × R3 = <strong style="color:var(--color-v)">${V3.toFixed(2)} V</strong>
+    </div>
+    <div class="step-box" style="border-color:var(--color-ok)"><span class="step-num" style="color:var(--color-ok)">✅ Verif.</span> V1+V2+V3 = ${(V1+V2+V3).toFixed(2)} V ≈ ${V} V ✓</div>
+  `;
+}
+updateSerie();
+
+// ============ PARALELO ============
+let nRamas = 1;
+function setRamas(n, btn) {
+  nRamas = n;
+  document.querySelectorAll('#panel-paralelo .rama-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateParalelo();
+}
+function updateParalelo() {
+  const V = +document.getElementById('parV').value;
+  const R = +document.getElementById('parR').value;
+  document.getElementById('parVval').textContent = V + ' V';
+  document.getElementById('parRval').textContent = R + ' Ω';
+  const Req = R / nRamas;
+  const Itotal = V / Req;
+  const Irama = Itotal / nRamas;
+  // Dibujar ramas SVG
+  const g = document.getElementById('ramasGroup');
+  g.innerHTML = '';
+  const positions = [65, 105, 145];
+  const xStart = 70, xEnd = 390, step = (xEnd - xStart) / (nRamas + 1);
+  for (let i = 0; i < nRamas; i++) {
+    const x = xStart + step * (i + 1);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const addLine = (x1,y1,x2,y2) => { const l=document.createElementNS(svgNS,'line'); l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('stroke','#888');l.setAttribute('stroke-width','2');g.appendChild(l); };
+    addLine(x, 30, x, 70);
+    addLine(x, 120, x, 170);
+    const rect = document.createElementNS(svgNS, 'rect');
+    rect.setAttribute('x', x-18); rect.setAttribute('y', 70); rect.setAttribute('width', 36); rect.setAttribute('height', 50); rect.setAttribute('rx', 6); rect.setAttribute('fill', 'var(--color-r-light)'); rect.setAttribute('stroke', 'var(--color-r)'); rect.setAttribute('stroke-width', '2');
+    g.appendChild(rect);
+    const txt = document.createElementNS(svgNS, 'text');
+    txt.setAttribute('x', x); txt.setAttribute('y', 100); txt.setAttribute('text-anchor', 'middle'); txt.setAttribute('font-size', '12'); txt.setAttribute('font-weight', 'bold'); txt.setAttribute('fill', 'var(--color-r)'); txt.textContent = 'R';
+    g.appendChild(txt);
+  }
+  document.getElementById('parSteps').innerHTML = `
+    <div class="step-box"><span class="step-num">Paso 1</span> R<sub>eq</sub> = R / n = ${R} / ${nRamas} = <strong style="color:var(--color-r)">${Req.toFixed(2)} Ω</strong></div>
+    <div class="step-box"><span class="step-num">Paso 2</span> I<sub>total</sub> = V / R<sub>eq</sub> = ${V} / ${Req.toFixed(2)} = <strong style="color:var(--color-i)">${Itotal.toFixed(3)} A</strong></div>
+    <div class="step-box"><span class="step-num">Paso 3</span> I<sub>rama</sub> = I<sub>total</sub> / n = ${Itotal.toFixed(3)} / ${nRamas} = <strong style="color:var(--color-i)">${Irama.toFixed(3)} A</strong></div>
+    <div class="formula-box">R<sub>eq</sub> con ${nRamas} ramas iguales = <strong>${Req.toFixed(2)} Ω</strong> — ${nRamas > 1 ? 'Más ramas → MENOS resistencia' : 'Una sola rama: R_eq = R'}</div>
+  `;
+}
+updateParalelo();
+
+// ============ COLAPSABLE ============
+function toggleCollapsible(btn) {
+  const content = btn.nextElementSibling;
+  content.classList.toggle('open');
+  btn.textContent = btn.textContent.includes('▼')
+    ? btn.textContent.replace('▼','▲')
+    : btn.textContent.replace('▲','▼');
+}
+
+// ============ DIVISOR ============
+function getR(id, unitId) {
+  return +document.getElementById(id).value * +document.getElementById(unitId).value;
+}
+function updateDivisor() {
+  const Vin = +document.getElementById('divVin').value;
+  const R1 = getR('divR1','divR1unit');
+  const R2 = getR('divR2','divR2unit');
+  document.getElementById('divVinVal').textContent = Vin + ' V';
+  document.getElementById('divR1disp').textContent = R1 >= 1000 ? (R1/1000).toFixed(1)+' kΩ' : R1+' Ω';
+  document.getElementById('divR2disp').textContent = R2 >= 1000 ? (R2/1000).toFixed(1)+' kΩ' : R2+' Ω';
+  const Rt = R1 + R2;
+  const I = Vin / Rt * 1000; // mA
+  const Vout = Vin * R2 / Rt;
+  // Barra
+  const barH = 140 * (Vout / Vin);
+  const bar = document.getElementById('divBar');
+  if (bar) { bar.setAttribute('height', barH.toFixed(0)); bar.setAttribute('y', (170 - barH).toFixed(0)); }
+  document.getElementById('divSteps').innerHTML = `
+    <div class="step-box"><span class="step-num">Paso 1</span> R<sub>total</sub> = R1+R2 = <strong>${(Rt/1000).toFixed(1)} kΩ</strong></div>
+    <div class="step-box"><span class="step-num">Paso 2</span> I = Vin / R<sub>total</sub> = <strong style="color:var(--color-i)">${I.toFixed(2)} mA</strong></div>
+    <div class="step-box"><span class="step-num">Paso 3</span> Vout = I × R2 = <strong style="color:var(--color-ok)">${Vout.toFixed(2)} V</strong></div>
+    <div class="formula-box">Atajo: Vout = Vin × R2/(R1+R2) = <strong>${Vout.toFixed(2)} V</strong></div>
+    ${Math.abs(R1-R2)<1 ? '<div class="feedback-ok">✅ R1 = R2 → Vout = Vin / 2 = '+( Vin/2).toFixed(2)+' V</div>' : ''}
+  `;
+}
+function divIgualR() {
+  const r = document.getElementById('divR1').value;
+  document.getElementById('divR2').value = r;
+  document.getElementById('divR2unit').value = document.getElementById('divR1unit').value;
+  updateDivisor();
+}
+function toggleDesigner() {
+  const d = document.getElementById('divDesigner');
+  d.style.display = d.style.display === 'none' ? 'block' : 'none';
+}
+function calcDesigner() {
+  const Vin = +document.getElementById('desVin').value;
+  const Vout = +document.getElementById('desVout').value;
+  const R2 = +document.getElementById('desR2').value;
+  if (Vout >= Vin) { document.getElementById('desResult').innerHTML = '<div class="feedback-error">❌ Vout debe ser menor que Vin</div>'; return; }
+  const R1 = R2 * (Vin - Vout) / Vout;
+  document.getElementById('desResult').innerHTML = `
+    <div class="step-box"><span class="step-num">✅</span> Para Vout = ${Vout}V desde Vin = ${Vin}V con R2 = ${R2} Ω:</div>
+    <div class="formula-box">R1 = R2 × (Vin/Vout - 1) = <strong>${R1.toFixed(0)} Ω</strong> ≈ ${(R1/1000).toFixed(2)} kΩ</div>
+  `;
+}
+updateDivisor();
+
+// ============ R. EQUIVALENTE ============
+function showReqTab(id, btn) {
+  document.querySelectorAll('.req-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.req-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('req-' + id).classList.add('active');
+}
+// Modo A (serie 4 resistencias)
+const reqSerieContainer = document.getElementById('reqSerieSliders');
+let reqSerieVals = [10, 20, 15, 5];
+function buildReqSerie() {
+  reqSerieContainer.innerHTML = ['R1','R2','R3','R4'].map((label,i) => `
+    <div class="slider-group">
+      <label for="reqS${i}"><span class="badge badge-r">${label}</span></label>
+      <div class="slider-row">
+        <input type="range" id="reqS${i}" min="1" max="100" value="${reqSerieVals[i]}" oninput="updateReqSerie(${i},this.value)">
+        <span class="slider-val" id="reqSV${i}" style="color:var(--color-r)">${reqSerieVals[i]} Ω</span>
+      </div>
+    </div>`).join('');
+  updateReqSerieResult();
+}
+function updateReqSerie(idx, val) {
+  reqSerieVals[idx] = +val;
+  document.getElementById('reqSV'+idx).textContent = val + ' Ω';
+  updateReqSerieResult();
+}
+function updateReqSerieResult() {
+  const Rt = reqSerieVals.reduce((a,b) => a+b, 0);
+  document.getElementById('reqSerieResult').innerHTML = `
+    <div class="step-box"><span class="step-num">Fórmula</span> R<sub>eq</sub> = R1+R2+R3+R4 = ${reqSerieVals.join('+')} = <strong style="color:var(--color-r)">${Rt} Ω</strong></div>
+    <div style="display:flex;gap:4px;align-items:flex-end;margin-top:8px">
+      ${reqSerieVals.map((r,i) => `<div style="width:50px;height:${Math.round(r*1.5)}px;background:var(--color-r);opacity:${0.5+i*0.15};border-radius:4px 4px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:4px;color:#fff;font-size:0.75rem;font-weight:700">R${i+1}</div>`).join('')}
+      <div style="margin-left:8px;font-size:1.5rem;color:var(--color-text-muted)">=</div>
+      <div style="width:50px;height:${Math.round(Rt*0.6)}px;background:var(--color-ok);border-radius:4px 4px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:4px;color:#fff;font-size:0.75rem;font-weight:700">Req</div>
+    </div>`;
+}
+buildReqSerie();
+
+// Modo B
+let reqNRamas = 2;
+function setReqRamas(n, btn) {
+  reqNRamas = n;
+  document.querySelectorAll('#req-par .rama-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  updateReqPar();
+}
+function updateReqPar() {
+  const R = +document.getElementById('reqParR').value;
+  document.getElementById('reqParRval').textContent = R + ' Ω';
+  const Req = R / reqNRamas;
+  document.getElementById('reqParResult').innerHTML = `
+    <div class="step-box"><span class="step-num">Fórmula</span> R<sub>eq</sub> = R / n = ${R} / ${reqNRamas} = <strong style="color:var(--color-r)">${Req.toFixed(2)} Ω</strong></div>
+    <div class="step-box"><span class="step-num">Paso 1</span> Identifica ${reqNRamas} ramas iguales en paralelo.</div>
+    <div class="step-box"><span class="step-num">Paso 2</span> Aplica R<sub>eq</sub> = R / n = ${R} / ${reqNRamas} = <strong style="color:var(--color-r)">${Req.toFixed(2)} Ω</strong></div>
+    <div class="formula-box">Con ${reqNRamas} ramas iguales: R<sub>eq</sub> = ${Req.toFixed(2)} Ω</div>`;
+}
+updateReqPar();
+
+// Modo C (mixto)
+let mixNRamas = 2;
+function setMixRamas(n, btn) {
+  mixNRamas = n;
+  document.querySelectorAll('#req-mix .rama-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  updateMix();
+}
+function updateMixSvg(Rp) {
+  const ys = mixNRamas === 2 ? [45, 125] : mixNRamas === 3 ? [35, 85, 135] : [28, 64, 106, 142];
+  const colors = ['#c0392b','#922b21','#a93226','#7b241c'];
+  document.getElementById('mixBranchesSvg').innerHTML = ys.map((y, i) => `
+    <line x1="185" y1="${y}" x2="210" y2="${y}" stroke="#888" stroke-width="2"></line>
+    <rect x="210" y="${y-8}" width="60" height="16" rx="5" fill="#fce4e4" stroke="${colors[i]}" stroke-width="2"></rect>
+    <text x="240" y="${y-13}" text-anchor="middle" font-size="11" font-weight="bold" fill="${colors[i]}">R${i+2}</text>
+    <line x1="270" y1="${y}" x2="320" y2="${y}" stroke="#888" stroke-width="2"></line>
+  `).join('');
+}
+function updateMix() {
+  const R1 = +document.getElementById('mixR1').value;
+  const Rp = +document.getElementById('mixRp').value;
+  document.getElementById('mixR1v').textContent = R1 + ' Ω';
+  document.getElementById('mixRpv').textContent = Rp + ' Ω';
+  updateMixSvg(Rp);
+  const Rpar = Rp / mixNRamas;
+  const Req = R1 + Rpar;
+  document.getElementById('mixResult').innerHTML = `
+    <div class="step-box"><span class="step-num">Paso 1</span> Las ${mixNRamas} ramas en paralelo son iguales, así que R<sub>par</sub> = R / n = ${Rp} / ${mixNRamas} = <strong style="color:#c0392b">${Rpar.toFixed(2)} Ω</strong></div>
+    <div class="step-box"><span class="step-num">Paso 2</span> Suma la resistencia en serie: R<sub>eq</sub> = R1 + R<sub>par</sub> = ${R1} + ${Rpar.toFixed(2)} = <strong style="color:var(--color-ok)">${Req.toFixed(2)} Ω</strong></div>
+    <div class="formula-box">Resultado final: la <strong>resistencia equivalente total</strong> es ${Req.toFixed(2)} Ω</div>`;
+}
+updateMix();
+
+
+
+// ════════════════════════════════════════════════════════
+//  MOTOR DE TEST — 120 preguntas
+//  Penalización: +1 acierto · -1/3 fallo · 0 en blanco
+//  Nota = (puntos / N) × 10  →  escala 0-10
+// ════════════════════════════════════════════════════════
+const EXAM_TIME_PER_QUESTION = 60;
+const FEEDBACK_IMMEDIATE = false;
+const BANCO = [{"id": 1, "bloque": "ohm", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Qué magnitud eléctrica se mide en voltios (V)?", "opciones": ["La tensión eléctrica", "La intensidad de corriente", "La resistencia eléctrica", "La potencia eléctrica"], "correcta": 0, "explicacion": "La tensión eléctrica (voltaje) se mide en voltios (V). Es la 'presión' que empuja a los electrones por el circuito."}, {"id": 2, "bloque": "ohm", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Qué magnitud eléctrica se mide en amperios (A)?", "opciones": ["La resistencia eléctrica", "La intensidad de corriente", "La tensión eléctrica", "La energía eléctrica"], "correcta": 1, "explicacion": "La intensidad (I) se mide en amperios (A). Representa cuántos electrones pasan por un punto del circuito cada segundo."}, {"id": 3, "bloque": "ohm", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Qué magnitud eléctrica se mide en ohmios (Ω)?", "opciones": ["La tensión eléctrica", "La intensidad de corriente", "La resistencia eléctrica", "La frecuencia eléctrica"], "correcta": 2, "explicacion": "La resistencia (R) se mide en ohmios (Ω). Es la oposición que un material ofrece al paso de la corriente eléctrica."}, {"id": 4, "bloque": "ohm", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Cuál es la fórmula correcta de la Ley de Ohm para calcular la tensión?", "opciones": ["V = I + R", "V = I / R", "V = I × R", "V = R / I"], "correcta": 2, "explicacion": "La Ley de Ohm establece que V = I × R. La tensión es igual a la intensidad multiplicada por la resistencia."}, {"id": 5, "bloque": "ohm", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Cuál es la fórmula correcta para calcular la intensidad de corriente?", "opciones": ["I = V × R", "I = V / R", "I = R / V", "I = V + R"], "correcta": 1, "explicacion": "Despejando I en V = I × R, obtenemos I = V / R. La intensidad es igual a la tensión dividida entre la resistencia."}, {"id": 6, "bloque": "ohm", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Cuál es la fórmula correcta para calcular la resistencia eléctrica?", "opciones": ["R = V × I", "R = I / V", "R = V + I", "R = V / I"], "correcta": 3, "explicacion": "Despejando R en V = I × R, obtenemos R = V / I. La resistencia es igual a la tensión dividida entre la intensidad."}, {"id": 7, "bloque": "ohm", "tipo": "conceptual", "nivel": 2, "enunciado": "Si la resistencia de un circuito se mantiene constante y se duplica la tensión, ¿qué ocurre con la intensidad?", "opciones": ["Se mantiene igual porque R no cambia", "Se reduce a la mitad", "Se duplica también", "Se multiplica por cuatro"], "correcta": 2, "explicacion": "Con R constante, I = V/R. Si V se duplica, I también se duplica. Tensión e intensidad son directamente proporcionales cuando R es fija."}, {"id": 8, "bloque": "ohm", "tipo": "conceptual", "nivel": 2, "enunciado": "Si la tensión se mantiene constante y se triplica la resistencia, ¿qué ocurre con la intensidad?", "opciones": ["Se triplica porque hay más resistencia", "Se mantiene igual porque V no cambia", "Se reduce a la tercera parte", "Se hace cero"], "correcta": 2, "explicacion": "Con V constante, I = V/R. Si R se triplica, I se divide entre 3. Intensidad y resistencia son inversamente proporcionales cuando V es fija."}, {"id": 9, "bloque": "ohm", "tipo": "calculo", "nivel": 1, "enunciado": "Una resistencia de 4 Ω está conectada a una batería de 12 V. ¿Cuánto vale la intensidad?", "opciones": ["48 A", "8 A", "3 A", "0,3 A"], "correcta": 2, "explicacion": "I = V / R = 12 / 4 = 3 A. Se divide la tensión entre la resistencia para obtener la intensidad."}, {"id": 10, "bloque": "ohm", "tipo": "calculo", "nivel": 1, "enunciado": "Por una resistencia de 10 Ω circulan 2 A. ¿Cuánto vale la tensión en sus extremos?", "opciones": ["5 V", "0,2 V", "12 V", "20 V"], "correcta": 3, "explicacion": "V = I × R = 2 × 10 = 20 V. Se multiplica la intensidad por la resistencia para obtener la tensión."}, {"id": 11, "bloque": "ohm", "tipo": "calculo", "nivel": 1, "enunciado": "Una bombilla tiene 6 V en sus extremos y por ella circulan 0,5 A. ¿Cuál es su resistencia?", "opciones": ["3 Ω", "6,5 Ω", "12 Ω", "0,08 Ω"], "correcta": 2, "explicacion": "R = V / I = 6 / 0,5 = 12 Ω. Se divide la tensión entre la intensidad para obtener la resistencia."}, {"id": 12, "bloque": "ohm", "tipo": "calculo", "nivel": 1, "enunciado": "Una batería de 9 V alimenta una resistencia de 3 Ω. ¿Cuánta corriente circula?", "opciones": ["27 A", "3 A", "6 A", "0,33 A"], "correcta": 1, "explicacion": "I = V / R = 9 / 3 = 3 A. Divide la tensión (9 V) entre la resistencia (3 Ω)."}, {"id": 13, "bloque": "ohm", "tipo": "calculo", "nivel": 1, "enunciado": "Por un cable de 2 Ω circula una corriente de 5 A. ¿Qué tensión hay entre sus extremos?", "opciones": ["2,5 V", "7 V", "10 V", "0,4 V"], "correcta": 2, "explicacion": "V = I × R = 5 × 2 = 10 V. Multiplica la intensidad (5 A) por la resistencia (2 Ω)."}, {"id": 14, "bloque": "ohm", "tipo": "calculo", "nivel": 2, "enunciado": "Un componente tiene 15 V y consume 3 A. ¿Cuánto vale su resistencia?", "opciones": ["45 Ω", "12 Ω", "18 Ω", "5 Ω"], "correcta": 3, "explicacion": "R = V / I = 15 / 3 = 5 Ω. Para calcular R, divide siempre la tensión entre la intensidad."}, {"id": 15, "bloque": "ohm", "tipo": "calculo", "nivel": 2, "enunciado": "Se quiere que por una resistencia de 100 Ω circulen exactamente 0,1 A. ¿Qué tensión hay que aplicar?", "opciones": ["1000 V", "1 V", "10 V", "0,001 V"], "correcta": 2, "explicacion": "V = I × R = 0,1 × 100 = 10 V. Cuando conocemos I y R, multiplicamos para hallar la tensión necesaria."}, {"id": 16, "bloque": "ohm", "tipo": "calculo", "nivel": 2, "enunciado": "Una resistencia consume 24 V y tiene un valor de 8 Ω. ¿Qué intensidad circula por ella?", "opciones": ["16 A", "3 A", "32 A", "0,33 A"], "correcta": 1, "explicacion": "I = V / R = 24 / 8 = 3 A. Divide la tensión (24 V) entre la resistencia (8 Ω)."}, {"id": 17, "bloque": "ohm", "tipo": "calculo", "nivel": 2, "enunciado": "Una resistencia de 2,2 kΩ (2200 Ω) está conectada a 5 V. ¿Cuánta corriente circula? (resultado en mA)", "opciones": ["440 mA", "0,23 mA", "2,27 mA", "22 mA"], "correcta": 2, "explicacion": "I = V / R = 5 / 2200 = 0,00227 A = 2,27 mA. Al tener una R grande (en kΩ), la corriente es pequeña y se expresa en miliamperios (mA)."}, {"id": 18, "bloque": "ohm", "tipo": "calculo", "nivel": 2, "enunciado": "Un motor tiene una resistencia interna de 6 Ω y funciona con 12 V. ¿Cuánta corriente consume?", "opciones": ["2 A", "72 A", "0,5 A", "18 A"], "correcta": 0, "explicacion": "I = V / R = 12 / 6 = 2 A. Aplica directamente I = V / R con los datos dados."}, {"id": 19, "bloque": "ohm", "tipo": "calculo", "nivel": 3, "enunciado": "Un técnico mide 4,5 V en un componente y 0,3 A circulando por él. ¿Cuánto vale su resistencia?", "opciones": ["1,35 Ω", "4,2 Ω", "15 Ω", "0,07 Ω"], "correcta": 2, "explicacion": "R = V / I = 4,5 / 0,3 = 15 Ω. Divide la tensión entre la intensidad: 4,5 ÷ 0,3 = 15."}, {"id": 20, "bloque": "ohm", "tipo": "calculo", "nivel": 3, "enunciado": "Por una resistencia de 470 Ω circulan 20 mA (0,02 A). ¿Cuánta tensión hay en sus extremos?", "opciones": ["23,5 V", "9,4 V", "47 V", "0,04 V"], "correcta": 1, "explicacion": "V = I × R = 0,02 × 470 = 9,4 V. Convierte primero mA a A (20 mA = 0,02 A) y luego multiplica."}, {"id": 21, "bloque": "ohm", "tipo": "interpretacion", "nivel": 2, "enunciado": "En un circuito con V = 9 V, se cambia la resistencia de 3 Ω a 9 Ω. ¿Qué le pasa a la intensidad?", "opciones": ["Pasa de 3 A a 9 A, se triplica", "Se mantiene en 3 A porque solo cambia R", "Pasa de 3 A a 1 A, se reduce a la tercera parte", "Pasa de 3 A a 6 A, se dobla"], "correcta": 2, "explicacion": "Antes: I = 9/3 = 3 A. Después: I = 9/9 = 1 A. Al triplicar R, la I se divide entre 3. R e I son inversamente proporcionales."}, {"id": 22, "bloque": "ohm", "tipo": "interpretacion", "nivel": 2, "enunciado": "Una bombilla brilla poco. El técnico aumenta la tensión de 6 V a 12 V manteniendo la misma bombilla. ¿Qué pasa con la corriente?", "opciones": ["Se mantiene igual porque la bombilla es la misma", "Se dobla porque V se dobla y R es constante", "Se reduce a la mitad", "Se hace cero porque hay demasiada tensión"], "correcta": 1, "explicacion": "I = V/R. Con R constante, al doblar V (de 6 a 12 V), la I también se dobla. La bombilla brillará más porque circula más corriente."}, {"id": 23, "bloque": "ohm", "tipo": "interpretacion", "nivel": 2, "enunciado": "Dos resistencias A (2 Ω) y B (8 Ω) se conectan cada una por separado a la misma batería de 8 V. ¿Cuál deja pasar más corriente?", "opciones": ["La resistencia B (8 Ω) porque tiene un valor mayor", "Las dos dejan pasar la misma corriente porque la tensión es igual", "La resistencia A (2 Ω) porque al ser menor deja pasar más corriente", "Ninguna porque la batería no puede alimentar las dos a la vez"], "correcta": 2, "explicacion": "I_A = 8/2 = 4 A; I_B = 8/8 = 1 A. La resistencia menor (A) deja pasar más corriente. A menor resistencia, mayor facilidad para el paso de electrones."}, {"id": 24, "bloque": "ohm", "tipo": "interpretacion", "nivel": 3, "enunciado": "La resistencia de un filamento de bombilla aumenta mucho cuando se calienta. ¿Qué ocurre con la corriente al encender la bombilla?", "opciones": ["La corriente es siempre constante independientemente de la temperatura", "Al encender, R es baja → la corriente inicial es alta; luego R sube → la corriente baja", "La corriente aumenta continuamente porque la bombilla se calienta", "La corriente se hace cero cuando la bombilla está caliente"], "correcta": 1, "explicacion": "En frío, R es baja → I alta (pico de arranque). Al calentarse, R sube → I baja y se estabiliza. Por eso las bombillas se funden más al encenderse que estando encendidas."}, {"id": 25, "bloque": "ohm", "tipo": "interpretacion", "nivel": 3, "enunciado": "Un técnico mide en un componente: V = 5 V e I = 1 A. Otro técnico mide en otro componente: V = 5 V e I = 0,5 A. ¿Cuál tiene mayor resistencia?", "opciones": ["El primero (I = 1 A) porque tiene más corriente", "Ambos tienen la misma resistencia porque tienen la misma tensión", "El segundo (I = 0,5 A) porque con la misma tensión deja pasar menos corriente", "No se puede saber sin conocer la potencia"], "correcta": 2, "explicacion": "R1 = 5/1 = 5 Ω; R2 = 5/0,5 = 10 Ω. El segundo tiene el doble de resistencia. Con la misma tensión, a menor corriente → mayor resistencia."}, {"id": 26, "bloque": "ohm", "tipo": "errorfrecuente", "nivel": 2, "enunciado": "Un alumno calcula R con V = 10 V e I = 2 A y hace R = V × I = 10 × 2 = 20 Ω. ¿Es correcto?", "opciones": ["Sí, porque R siempre es mayor que V e I", "Sí, la fórmula R = V × I es correcta", "No, lo correcto es R = V / I = 10 / 2 = 5 Ω", "No, lo correcto es R = I / V = 2 / 10 = 0,2 Ω"], "correcta": 2, "explicacion": "La fórmula es R = V / I, NO V × I. R = 10 / 2 = 5 Ω. El error más frecuente es multiplicar en lugar de dividir al calcular R."}, {"id": 27, "bloque": "ohm", "tipo": "errorfrecuente", "nivel": 2, "enunciado": "Un alumno calcula I con V = 12 V y R = 4 Ω y hace I = V × R = 12 × 4 = 48 A. ¿Qué ha hecho mal?", "opciones": ["Nada, 48 A es correcto", "Ha multiplicado en lugar de dividir: I = V / R = 12 / 4 = 3 A", "Debería haber sumado: I = V + R = 12 + 4 = 16 A", "El error está en las unidades, debería ser 48 mA"], "correcta": 1, "explicacion": "I = V / R = 12 / 4 = 3 A. El error es multiplicar (V × R) en lugar de dividir (V / R). Con 48 A y 4 Ω se necesitarían 192 V, no 12 V."}, {"id": 28, "bloque": "ohm", "tipo": "errorfrecuente", "nivel": 2, "enunciado": "Un alumno dice: 'Si aumento la resistencia, la corriente aumenta porque hay más resistencia que empuja los electrones'. ¿Es correcto?", "opciones": ["Sí, más resistencia = más empuje = más corriente", "No, la resistencia no empuja sino que frena: al aumentar R, la corriente disminuye", "Sí, siempre que la tensión también aumente", "Depende del tipo de material de la resistencia"], "correcta": 1, "explicacion": "La resistencia FRENA el paso de corriente, no la empuja. I = V/R: al aumentar R (con V fija), I disminuye. Es inversamente proporcional."}, {"id": 29, "bloque": "ohm", "tipo": "errorfrecuente", "nivel": 3, "enunciado": "Una resistencia está marcada como '1 kΩ'. Un alumno aplica 5 V y calcula I = 5 / 1 = 5 A. ¿Dónde está el error?", "opciones": ["No hay error, 5 A es correcto", "Debería ser I = 5 × 1000 = 5000 A", "Ha olvidado convertir: 1 kΩ = 1000 Ω → I = 5 / 1000 = 0,005 A = 5 mA", "El error es que no se puede calcular I con una resistencia en kΩ"], "correcta": 2, "explicacion": "1 kΩ = 1000 Ω. I = 5 / 1000 = 0,005 A = 5 mA. Hay que convertir siempre kΩ a Ω antes de aplicar la fórmula."}, {"id": 30, "bloque": "ohm", "tipo": "errorfrecuente", "nivel": 3, "enunciado": "Un LED necesita 2 V y 20 mA. Se conecta directamente a una pila de 9 V sin resistencia. ¿Qué problema hay?", "opciones": ["Ninguno, el LED funciona con cualquier tensión", "La pila es demasiado débil y el LED no encenderá", "9 V supera los 2 V del LED: sin resistencia limitadora circula demasiada corriente y el LED se quema", "Los mA no son compatibles con los V de la pila"], "correcta": 2, "explicacion": "Sin resistencia: I = (9-2)/R_led ≈ muy alta → LED quemado. Solución: R = (9-2) / 0,02 = 350 Ω. Siempre hay que poner resistencia limitadora con LEDs."}, {"id": 31, "bloque": "serie", "tipo": "conceptual", "nivel": 1, "enunciado": "En un circuito en serie, ¿qué ocurre con la intensidad de corriente en todos los puntos del circuito?", "opciones": ["Es diferente en cada resistencia según su valor", "Es la misma en todos los puntos del circuito", "Se reparte a partes iguales entre las resistencias", "Aumenta al pasar por cada resistencia"], "correcta": 1, "explicacion": "En serie hay un único camino para la corriente. Todos los electrones pasan por todas las resistencias, por lo que la intensidad es IGUAL en todos los puntos."}, {"id": 32, "bloque": "serie", "tipo": "conceptual", "nivel": 1, "enunciado": "En un circuito en serie, ¿cómo se distribuye la tensión entre las resistencias?", "opciones": ["La tensión es igual en todas las resistencias", "Toda la tensión cae solo en la primera resistencia", "La tensión se reparte: cada resistencia tiene una caída proporcional a su valor", "La tensión solo aparece en la resistencia de mayor valor"], "correcta": 2, "explicacion": "En serie la tensión se REPARTE. Cada resistencia 'consume' una parte de la tensión total: V1 = I·R1, V2 = I·R2, etc. La suma de todas las caídas es igual a la tensión total."}, {"id": 33, "bloque": "serie", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Cuál es la fórmula de la resistencia total en un circuito en serie con tres resistencias R1, R2 y R3?", "opciones": ["Rtotal = R1 × R2 × R3", "Rtotal = R1 + R2 + R3", "1/Rtotal = 1/R1 + 1/R2 + 1/R3", "Rtotal = (R1 × R2 × R3) / (R1 + R2 + R3)"], "correcta": 1, "explicacion": "En serie, las resistencias se suman directamente: Rtotal = R1 + R2 + R3. La resistencia total siempre es mayor que cualquiera de las resistencias individuales."}, {"id": 34, "bloque": "serie", "tipo": "conceptual", "nivel": 1, "enunciado": "En un circuito en serie, ¿qué ocurre con la resistencia total al añadir más resistencias en serie?", "opciones": ["La resistencia total disminuye", "La resistencia total se mantiene igual", "La resistencia total aumenta", "Depende de si las resistencias son iguales o diferentes"], "correcta": 2, "explicacion": "Cada resistencia añadida en serie suma su valor a la Rtotal. Rtotal siempre aumenta al añadir más resistencias en serie."}, {"id": 35, "bloque": "serie", "tipo": "conceptual", "nivel": 2, "enunciado": "En un circuito serie, ¿cuál es la relación entre la caída de tensión y el valor de cada resistencia?", "opciones": ["La resistencia mayor tiene menor caída de tensión", "Todas las resistencias tienen la misma caída de tensión", "La resistencia mayor tiene mayor caída de tensión", "La caída de tensión no depende del valor de la resistencia"], "correcta": 2, "explicacion": "V = I × R. Como la I es igual en todas, la resistencia mayor tiene mayor caída de tensión. La caída es proporcional al valor de R."}, {"id": 36, "bloque": "serie", "tipo": "conceptual", "nivel": 2, "enunciado": "¿Qué propiedad de verificación se cumple siempre en un circuito serie?", "opciones": ["I1 + I2 + I3 = Itotal", "V1 + V2 + V3 = Vtotal", "R1 = R2 = R3", "Vtotal = V1 × V2 × V3"], "correcta": 1, "explicacion": "En serie, la suma de todas las caídas de tensión es siempre igual a la tensión total de la fuente: V1 + V2 + V3 = Vtotal. Esta es la verificación clave del circuito serie."}, {"id": 37, "bloque": "serie", "tipo": "conceptual", "nivel": 2, "enunciado": "Si en un circuito serie se funde (abre) una de las tres bombillas, ¿qué ocurre con las otras dos?", "opciones": ["Las otras dos siguen encendidas con más brillo", "Las otras dos se apagan porque el circuito queda abierto", "Solo se apaga la bombilla más cercana a la fundida", "Las otras dos siguen encendidas con menos brillo"], "correcta": 1, "explicacion": "En serie hay un único camino. Si una bombilla se funde (circuito abierto), la corriente no puede circular y TODAS se apagan. Es la desventaja principal del circuito serie."}, {"id": 38, "bloque": "serie", "tipo": "conceptual", "nivel": 3, "enunciado": "¿Por qué las pilas conectadas en serie aumentan la tensión total pero no la capacidad de corriente?", "opciones": ["Porque en serie las tensiones se restan en lugar de sumarse", "Porque en serie las tensiones se suman pero la corriente sigue pasando por el mismo camino único", "Porque en serie la corriente se multiplica por el número de pilas", "Porque las pilas en serie siempre tienen la misma tensión que una sola pila"], "correcta": 1, "explicacion": "En serie, las tensiones se suman (2 pilas de 1,5 V → 3 V). Pero la corriente circula en un único camino por todas las pilas, por lo que la capacidad de corriente no aumenta."}, {"id": 39, "bloque": "serie", "tipo": "calculo", "nivel": 1, "enunciado": "Un circuito serie tiene R1 = 6 Ω y R2 = 4 Ω conectadas a 20 V. ¿Cuál es la resistencia total?", "opciones": ["2,4 Ω", "24 Ω", "10 Ω", "1,5 Ω"], "correcta": 2, "explicacion": "Rtotal = R1 + R2 = 6 + 4 = 10 Ω. En serie, las resistencias se suman directamente."}, {"id": 40, "bloque": "serie", "tipo": "calculo", "nivel": 1, "enunciado": "Un circuito serie tiene R1 = 6 Ω y R2 = 4 Ω conectadas a 20 V. ¿Cuánta corriente circula?", "opciones": ["4 A", "2 A", "0,5 A", "10 A"], "correcta": 1, "explicacion": "Rtotal = 6 + 4 = 10 Ω → I = V / Rtotal = 20 / 10 = 2 A. Primero calcula Rtotal, luego aplica la Ley de Ohm."}, {"id": 41, "bloque": "serie", "tipo": "calculo", "nivel": 1, "enunciado": "Tres resistencias de 5 Ω, 10 Ω y 15 Ω están en serie conectadas a 30 V. ¿Cuánta corriente circula?", "opciones": ["3 A", "6 A", "1 A", "0,5 A"], "correcta": 2, "explicacion": "Rtotal = 5 + 10 + 15 = 30 Ω → I = V / Rtotal = 30 / 30 = 1 A."}, {"id": 42, "bloque": "serie", "tipo": "calculo", "nivel": 1, "enunciado": "En un circuito serie con R1 = 6 Ω y R2 = 4 Ω conectadas a 20 V, ¿cuál es la caída de tensión en R1?", "opciones": ["6 V", "8 V", "12 V", "20 V"], "correcta": 2, "explicacion": "Rtotal = 10 Ω → I = 20/10 = 2 A → V1 = I × R1 = 2 × 6 = 12 V. Calcula primero la I y luego aplica V = I × R."}, {"id": 43, "bloque": "serie", "tipo": "calculo", "nivel": 2, "enunciado": "En un circuito serie con R1 = 6 Ω y R2 = 4 Ω conectadas a 20 V, ¿cuál es la caída de tensión en R2?", "opciones": ["4 V", "8 V", "12 V", "16 V"], "correcta": 1, "explicacion": "Rtotal = 10 Ω → I = 20/10 = 2 A → V2 = I × R2 = 2 × 4 = 8 V. Comprueba: V1 + V2 = 12 + 8 = 20 V ✓"}, {"id": 44, "bloque": "serie", "tipo": "calculo", "nivel": 2, "enunciado": "En un circuito serie con R1 = 10 Ω, R2 = 5 Ω y R3 = 5 Ω conectadas a 12 V, ¿cuánta corriente circula?", "opciones": ["1,2 A", "0,6 A", "2 A", "0,4 A"], "correcta": 1, "explicacion": "Rtotal = 10 + 5 + 5 = 20 Ω → I = 12 / 20 = 0,6 A."}, {"id": 45, "bloque": "serie", "tipo": "calculo", "nivel": 2, "enunciado": "En un circuito serie con R1 = 10 Ω, R2 = 5 Ω y R3 = 5 Ω conectadas a 12 V, ¿cuál es la caída de tensión en R1?", "opciones": ["4 V", "3 V", "6 V", "10 V"], "correcta": 2, "explicacion": "Rtotal = 20 Ω → I = 12/20 = 0,6 A → V1 = 0,6 × 10 = 6 V. La resistencia mayor (R1 = 10 Ω) tiene la mayor caída de tensión."}, {"id": 46, "bloque": "serie", "tipo": "calculo", "nivel": 2, "enunciado": "En un circuito serie, R1 = 8 Ω y R2 = 4 Ω. La corriente que circula es 1,5 A. ¿Cuál es la tensión total de la fuente?", "opciones": ["5,3 V", "6 V", "18 V", "48 V"], "correcta": 2, "explicacion": "Rtotal = 8 + 4 = 12 Ω → V = I × Rtotal = 1,5 × 12 = 18 V. Cuando conoces I y Rtotal, multiplicas para obtener la tensión."}, {"id": 47, "bloque": "serie", "tipo": "calculo", "nivel": 2, "enunciado": "Un circuito serie tiene cuatro resistencias iguales de 3 Ω cada una, conectadas a 24 V. ¿Cuánta corriente circula?", "opciones": ["8 A", "6 A", "2 A", "0,5 A"], "correcta": 2, "explicacion": "Rtotal = 3 + 3 + 3 + 3 = 12 Ω → I = 24 / 12 = 2 A."}, {"id": 48, "bloque": "serie", "tipo": "calculo", "nivel": 3, "enunciado": "En un circuito serie con V = 15 V e I = 1 A, se sabe que R1 = 10 Ω. ¿Cuánto vale R2?", "opciones": ["R2 = 25 Ω", "R2 = 10 Ω", "R2 = 5 Ω", "R2 = 15 Ω"], "correcta": 2, "explicacion": "Rtotal = V/I = 15/1 = 15 Ω. Como Rtotal = R1 + R2 → R2 = 15 - 10 = 5 Ω. Despeja R2 restando R1 de la Rtotal."}, {"id": 49, "bloque": "serie", "tipo": "calculo", "nivel": 3, "enunciado": "En un circuito serie, la caída de tensión en R1 = 4 Ω es de 8 V. ¿Cuánta tensión queda para R2 si la fuente es de 20 V?", "opciones": ["8 V", "12 V", "28 V", "4 V"], "correcta": 1, "explicacion": "V2 = Vtotal - V1 = 20 - 8 = 12 V. En serie, la tensión sobrante para el resto del circuito es la diferencia entre Vtotal y las caídas ya calculadas."}, {"id": 50, "bloque": "serie", "tipo": "calculo", "nivel": 3, "enunciado": "En un circuito serie con R1 = 4 Ω, R2 = 6 Ω y V = 20 V, ¿cuánto mide la caída de tensión en R2?", "opciones": ["8 V", "12 V", "6 V", "10 V"], "correcta": 1, "explicacion": "Rtotal = 4 + 6 = 10 Ω → I = 20/10 = 2 A → V2 = I × R2 = 2 × 6 = 12 V. Comprueba: V1 = 2×4 = 8 V; 8+12 = 20 V ✓"}, {"id": 51, "bloque": "serie", "tipo": "interpretacion", "nivel": 2, "enunciado": "En un circuito serie con R1 = 2 Ω y R2 = 8 Ω conectado a 10 V, ¿en qué resistencia cae más tensión?", "opciones": ["En R1 (2 Ω) porque es la primera del circuito", "En ambas la misma porque la tensión siempre se divide igual", "En R2 (8 Ω) porque tiene mayor valor de resistencia", "Ninguna, toda la tensión está en la fuente"], "correcta": 2, "explicacion": "I = 10/10 = 1 A → V1 = 1×2 = 2 V; V2 = 1×8 = 8 V. La resistencia mayor (R2) tiene mayor caída de tensión. Proporcionalmente: R2 es 4 veces mayor que R1, y su caída también es 4 veces mayor."}, {"id": 52, "bloque": "serie", "tipo": "interpretacion", "nivel": 2, "enunciado": "Se añade una tercera resistencia R3 = 5 Ω en serie a un circuito que ya tenía R1 = 3 Ω y R2 = 7 Ω con V = 20 V. ¿Qué ocurre con la intensidad?", "opciones": ["La intensidad aumenta porque hay más componentes", "La intensidad se mantiene en 2 A porque la tensión no cambia", "La intensidad disminuye porque la Rtotal aumenta", "La intensidad se divide entre las tres resistencias"], "correcta": 2, "explicacion": "Antes: Rtotal = 10 Ω → I = 2 A. Después: Rtotal = 10 + 5 = 15 Ω → I = 20/15 = 1,33 A. Añadir R en serie aumenta Rtotal y disminuye I."}, {"id": 53, "bloque": "serie", "tipo": "interpretacion", "nivel": 2, "enunciado": "Tres bombillas iguales están en serie conectadas a 12 V. Cada una tiene una resistencia de 4 Ω. ¿Qué tensión hay en cada bombilla?", "opciones": ["12 V en cada una", "4 V en cada una", "3 V en cada una", "36 V en total, 12 V por bombilla"], "correcta": 1, "explicacion": "Rtotal = 4+4+4 = 12 Ω → I = 12/12 = 1 A → V_cada = 1×4 = 4 V. Como son iguales, la tensión se reparte en 3 partes iguales: 12/3 = 4 V."}, {"id": 54, "bloque": "serie", "tipo": "interpretacion", "nivel": 3, "enunciado": "En un circuito serie, el amperímetro marca 2 A y se saben las resistencias R1 = 3 Ω, R2 = 5 Ω. ¿Cuánto marca el voltímetro colocado en los extremos de R2?", "opciones": ["6 V", "16 V", "10 V", "2 V"], "correcta": 2, "explicacion": "V2 = I × R2 = 2 × 5 = 10 V. El voltímetro mide la caída de tensión en la resistencia donde se coloca. Aplica V = I × R con la corriente del circuito."}, {"id": 55, "bloque": "serie", "tipo": "interpretacion", "nivel": 3, "enunciado": "Un circuito serie tiene R1 = 6 Ω y R2 = 4 Ω con V = 10 V. Si se cortocircuita R1 (se sustituye por un cable), ¿qué pasa con la corriente?", "opciones": ["La corriente disminuye porque R1 ya no consume energía", "La corriente se mantiene en 1 A porque la fuente no cambia", "La corriente aumenta: ahora solo hay R2 → I = 10/4 = 2,5 A", "La corriente se hace cero porque se ha cortocircuitado"], "correcta": 2, "explicacion": "Antes: Rtotal = 10 Ω → I = 1 A. Con R1 cortocircuitada: Rtotal = 0 + 4 = 4 Ω → I = 10/4 = 2,5 A. Eliminar una R de serie reduce Rtotal y aumenta la corriente."}, {"id": 56, "bloque": "serie", "tipo": "errorfrecuente", "nivel": 1, "enunciado": "Un alumno conecta R1 = 10 Ω y R2 = 20 Ω en serie a 6 V y dice que I = 6/10 = 0,6 A en R1 y I = 6/20 = 0,3 A en R2. ¿Es correcto?", "opciones": ["Sí, en serie la corriente es diferente en cada resistencia", "Sí, la corriente es proporcional al valor de cada resistencia", "No, la corriente es la MISMA en ambas: I = 6/30 = 0,2 A", "No, la corriente es 6/10 = 0,6 A en toda la serie"], "correcta": 2, "explicacion": "En serie la corriente es IGUAL en todos los puntos. Rtotal = 10 + 20 = 30 Ω → I = 6/30 = 0,2 A tanto en R1 como en R2. La corriente NO se divide en serie, solo se divide la tensión."}, {"id": 57, "bloque": "serie", "tipo": "errorfrecuente", "nivel": 1, "enunciado": "Para calcular la Rtotal de R1 = 4 Ω y R2 = 6 Ω en serie, un alumno hace Rtotal = (4×6)/(4+6) = 2,4 Ω. ¿Qué error ha cometido?", "opciones": ["Ninguno, ese cálculo es correcto para resistencias en serie", "Ha usado la fórmula del paralelo; en serie es Rtotal = R1 + R2 = 10 Ω", "Debería haber multiplicado por 2 al final", "El error es no convertir los valores a kiloohmios"], "correcta": 1, "explicacion": "La fórmula (R1×R2)/(R1+R2) es para el PARALELO, no para serie. En serie se suman directamente: Rtotal = R1 + R2 = 4 + 6 = 10 Ω."}, {"id": 58, "bloque": "serie", "tipo": "errorfrecuente", "nivel": 2, "enunciado": "Un alumno calcula la caída de tensión en R1 = 6 Ω (de un circuito serie con R2 = 4 Ω y V = 20 V) como V1 = V × R1 = 20 × 6 = 120 V. ¿Qué ha hecho mal?", "opciones": ["Nada, 120 V es el resultado correcto", "Debería haber dividido en vez de multiplicar: V1 = V / R1 = 20 / 6 = 3,3 V", "Ha olvidado calcular la corriente antes: I = 20/10 = 2 A → V1 = I × R1 = 2 × 6 = 12 V", "El error es usar V = 20 V en vez de la mitad"], "correcta": 2, "explicacion": "Primero hay que calcular la corriente: I = V/Rtotal = 20/10 = 2 A. Luego V1 = I × R1 = 2 × 6 = 12 V. No se puede aplicar V1 = V × R1; hay que pasar siempre por la corriente."}, {"id": 59, "bloque": "serie", "tipo": "errorfrecuente", "nivel": 2, "enunciado": "Un alumno dice: 'En serie, si quito una resistencia, la corriente disminuye porque hay menos componentes'. ¿Es correcto?", "opciones": ["Sí, menos componentes siempre significa menos corriente", "No, al quitar una resistencia, Rtotal baja y la corriente AUMENTA", "Sí, porque la tensión se reparte entre menos resistencias", "Depende de si la resistencia quitada era la mayor o la menor"], "correcta": 1, "explicacion": "Al quitar una R en serie, Rtotal disminuye → I = V/Rtotal aumenta. Ejemplo: antes Rtotal = 20 Ω → I = 1 A; al quitar R = 5 Ω, Rtotal = 15 Ω → I = 1,33 A."}, {"id": 60, "bloque": "serie", "tipo": "errorfrecuente", "nivel": 3, "enunciado": "Un circuito serie tiene R1 = 5 Ω, R2 = 10 Ω y V = 15 V. Un alumno calcula V2 = V × (R2/R1) = 15 × (10/5) = 30 V. ¿Es correcto?", "opciones": ["Sí, la fórmula V2 = V × (R2/R1) es correcta para serie", "No, V2 no puede ser mayor que Vtotal (15 V). Lo correcto: I = 15/15 = 1 A → V2 = 1 × 10 = 10 V", "Sí, porque R2 es el doble de R1 y la tensión también se dobla", "No, V2 = V / (R2/R1) = 15 / 2 = 7,5 V"], "correcta": 1, "explicacion": "Una caída de tensión nunca puede superar Vtotal. Correcto: I = V/Rtotal = 15/15 = 1 A → V2 = I × R2 = 1 × 10 = 10 V. La fórmula del divisor usa R2/(R1+R2), no R2/R1."}, {"id": 61, "bloque": "paralelo", "tipo": "conceptual", "nivel": 1, "enunciado": "En un circuito en paralelo, ¿qué ocurre con la tensión en cada rama?", "opciones": ["La tensión se reparte entre todas las ramas", "La tensión es mayor en la rama con más resistencia", "La tensión es la misma en todas las ramas", "La tensión aumenta en cada rama que se añade"], "correcta": 2, "explicacion": "En paralelo, todas las ramas están conectadas directamente a los mismos terminales de la fuente. Por tanto, la tensión es IGUAL en todas las ramas."}, {"id": 62, "bloque": "paralelo", "tipo": "conceptual", "nivel": 1, "enunciado": "En un circuito en paralelo, ¿qué ocurre con la intensidad de corriente?", "opciones": ["La intensidad total es igual a la de cualquier rama", "La intensidad es la misma en todas las ramas", "La intensidad total es la suma de las intensidades de cada rama", "La intensidad total se divide a partes iguales siempre"], "correcta": 2, "explicacion": "En paralelo la corriente se REPARTE. Cada rama lleva su propia corriente y la intensidad total es la suma: Itotal = I1 + I2 + I3..."}, {"id": 63, "bloque": "paralelo", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Cuál es la fórmula de la resistencia equivalente de N ramas iguales de valor R en paralelo?", "opciones": ["Req = R × N", "Req = R + N", "Req = R / N", "Req = N / R"], "correcta": 2, "explicacion": "Con N ramas iguales: Req = R / N. A más ramas, menor resistencia equivalente. Por ejemplo, 4 ramas de 20 Ω → Req = 20/4 = 5 Ω."}, {"id": 64, "bloque": "paralelo", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Qué ocurre con la resistencia equivalente al añadir más ramas en paralelo?", "opciones": ["Aumenta porque hay más resistencias", "Se mantiene igual", "Disminuye porque hay más caminos para la corriente", "Solo cambia si las ramas nuevas son distintas a las anteriores"], "correcta": 2, "explicacion": "Añadir ramas en paralelo abre más caminos para la corriente. Cuantos más caminos, menos 'dificultad' total → Req disminuye. En paralelo Req siempre es menor que la menor de las resistencias."}, {"id": 65, "bloque": "paralelo", "tipo": "conceptual", "nivel": 2, "enunciado": "¿Por qué los aparatos eléctricos del hogar se conectan en paralelo y no en serie?", "opciones": ["Porque en paralelo se ahorra más energía", "Porque en paralelo todos reciben la misma tensión de red (230 V) y funcionan independientemente", "Porque en paralelo la resistencia total es mayor y protege los aparatos", "Porque en serie no se pueden conectar más de dos aparatos"], "correcta": 1, "explicacion": "En paralelo, todos los aparatos reciben siempre 230 V y si uno falla los demás siguen funcionando. En serie la tensión se repartiría y ningún aparato funcionaría correctamente."}, {"id": 66, "bloque": "paralelo", "tipo": "conceptual", "nivel": 2, "enunciado": "En un circuito en paralelo, ¿qué ocurre con las demás ramas si se funde la bombilla de una de ellas?", "opciones": ["Todas las bombillas se apagan porque el circuito se abre", "Las demás bombillas siguen encendidas con normalidad", "Las demás bombillas brillan más porque reciben más corriente", "Las demás bombillas se apagan pero la corriente sigue circulando"], "correcta": 1, "explicacion": "En paralelo, cada rama tiene su propio camino. Si una bombilla se funde, las demás siguen recibiendo la misma tensión y corriente. Esta es la ventaja principal del paralelo sobre el serie."}, {"id": 67, "bloque": "paralelo", "tipo": "conceptual", "nivel": 2, "enunciado": "En un circuito en paralelo con dos ramas de distinto valor, ¿qué rama lleva más corriente?", "opciones": ["La rama con mayor resistencia, porque es más grande", "Ambas llevan la misma corriente porque tienen la misma tensión", "La rama con menor resistencia, porque opone menos oposición al paso de corriente", "La primera rama siempre lleva más corriente"], "correcta": 2, "explicacion": "I = V/R. Con la misma tensión en todas las ramas, la de menor R tiene mayor I. La corriente siempre prefiere el camino de menor resistencia."}, {"id": 68, "bloque": "paralelo", "tipo": "conceptual", "nivel": 3, "enunciado": "Al conectar más aparatos en paralelo en casa, ¿por qué puede saltar el fusible o el interruptor automático?", "opciones": ["Porque la tensión aumenta y supera el límite del fusible", "Porque la resistencia total aumenta y sobrecarga la instalación", "Porque la Req baja, sube la Itotal y puede superar la corriente máxima del fusible", "Porque los aparatos en paralelo generan interferencias eléctricas"], "correcta": 2, "explicacion": "Más ramas → Req más baja → Itotal = V/Req más alta. Si la Itotal supera la corriente nominal del fusible (ej. 16 A), éste salta para proteger la instalación. El fusible protege contra exceso de corriente, no de tensión."}, {"id": 69, "bloque": "paralelo", "tipo": "calculo", "nivel": 1, "enunciado": "Dos resistencias iguales de 20 Ω están en paralelo. ¿Cuál es la resistencia equivalente?", "opciones": ["40 Ω", "20 Ω", "10 Ω", "5 Ω"], "correcta": 2, "explicacion": "Req = R / N = 20 / 2 = 10 Ω. Con dos ramas iguales, la Req es siempre la mitad del valor de cada rama."}, {"id": 70, "bloque": "paralelo", "tipo": "calculo", "nivel": 1, "enunciado": "Tres resistencias iguales de 30 Ω están en paralelo conectadas a 6 V. ¿Cuánta corriente circula por cada rama?", "opciones": ["18 A", "0,6 A", "0,2 A", "3 A"], "correcta": 2, "explicacion": "En paralelo, V es igual en todas las ramas: I_rama = V / R = 6 / 30 = 0,2 A. Cada rama recibe los mismos 6 V."}, {"id": 71, "bloque": "paralelo", "tipo": "calculo", "nivel": 1, "enunciado": "Tres resistencias iguales de 30 Ω están en paralelo conectadas a 6 V. ¿Cuál es la intensidad TOTAL que entrega la fuente?", "opciones": ["0,2 A", "0,6 A", "1,8 A", "6 A"], "correcta": 1, "explicacion": "Req = 30/3 = 10 Ω → Itotal = V/Req = 6/10 = 0,6 A. También: Itotal = 3 × 0,2 A = 0,6 A. Ambos métodos dan el mismo resultado."}, {"id": 72, "bloque": "paralelo", "tipo": "calculo", "nivel": 1, "enunciado": "Cuatro resistencias iguales de 40 Ω están en paralelo. ¿Cuál es la resistencia equivalente?", "opciones": ["160 Ω", "40 Ω", "10 Ω", "4 Ω"], "correcta": 2, "explicacion": "Req = R / N = 40 / 4 = 10 Ω. Al doblar el número de ramas iguales, la Req se reduce a la mitad."}, {"id": 73, "bloque": "paralelo", "tipo": "calculo", "nivel": 2, "enunciado": "Dos resistencias R1 = 6 Ω y R2 = 12 Ω están en paralelo conectadas a 12 V. ¿Cuánta corriente circula por R1?", "opciones": ["1 A", "2 A", "0,5 A", "3 A"], "correcta": 1, "explicacion": "En paralelo, V es igual en ambas ramas: I1 = V / R1 = 12 / 6 = 2 A. Cada rama tiene la misma tensión (12 V) y su propia corriente."}, {"id": 74, "bloque": "paralelo", "tipo": "calculo", "nivel": 2, "enunciado": "Dos resistencias R1 = 6 Ω y R2 = 12 Ω están en paralelo conectadas a 12 V. ¿Cuánta corriente circula por R2?", "opciones": ["2 A", "0,5 A", "1 A", "4 A"], "correcta": 2, "explicacion": "I2 = V / R2 = 12 / 12 = 1 A. R2 es el doble de R1, por lo que su corriente es la mitad: I2 = 1 A frente a I1 = 2 A."}, {"id": 75, "bloque": "paralelo", "tipo": "calculo", "nivel": 2, "enunciado": "Dos resistencias R1 = 6 Ω y R2 = 12 Ω están en paralelo conectadas a 12 V. ¿Cuánta corriente total entrega la fuente?", "opciones": ["1 A", "2 A", "3 A", "4 A"], "correcta": 2, "explicacion": "Itotal = I1 + I2 = 2 + 1 = 3 A. O bien: Req = (6×12)/(6+12) = 72/18 = 4 Ω → Itotal = 12/4 = 3 A. Ambos métodos coinciden."}, {"id": 76, "bloque": "paralelo", "tipo": "calculo", "nivel": 2, "enunciado": "Dos resistencias R1 = 4 Ω y R2 = 4 Ω están en paralelo. ¿Cuál es su resistencia equivalente usando la fórmula (R1×R2)/(R1+R2)?", "opciones": ["8 Ω", "4 Ω", "2 Ω", "1 Ω"], "correcta": 2, "explicacion": "Req = (4×4)/(4+4) = 16/8 = 2 Ω. También: Req = R/N = 4/2 = 2 Ω. Ambas fórmulas dan el mismo resultado cuando las ramas son iguales."}, {"id": 77, "bloque": "paralelo", "tipo": "calculo", "nivel": 2, "enunciado": "Dos resistencias R1 = 6 Ω y R2 = 3 Ω están en paralelo. ¿Cuál es la resistencia equivalente?", "opciones": ["9 Ω", "3 Ω", "2 Ω", "4,5 Ω"], "correcta": 2, "explicacion": "Req = (R1×R2)/(R1+R2) = (6×3)/(6+3) = 18/9 = 2 Ω. Comprueba: Req (2 Ω) es menor que la resistencia menor (R2 = 3 Ω). ✓"}, {"id": 78, "bloque": "paralelo", "tipo": "calculo", "nivel": 2, "enunciado": "Cinco resistencias iguales de 100 Ω están en paralelo conectadas a 10 V. ¿Cuánta corriente total entrega la fuente?", "opciones": ["0,1 A", "0,5 A", "5 A", "50 A"], "correcta": 1, "explicacion": "Req = 100/5 = 20 Ω → Itotal = V/Req = 10/20 = 0,5 A. O bien: I_rama = 10/100 = 0,1 A × 5 ramas = 0,5 A."}, {"id": 79, "bloque": "paralelo", "tipo": "calculo", "nivel": 3, "enunciado": "En un paralelo con R1 = 10 Ω y R2 = 15 Ω conectadas a 30 V, ¿cuánta es la intensidad total?", "opciones": ["1,2 A", "3 A", "5 A", "2 A"], "correcta": 2, "explicacion": "I1 = 30/10 = 3 A; I2 = 30/15 = 2 A → Itotal = 3 + 2 = 5 A. O bien: Req = (10×15)/(10+15) = 150/25 = 6 Ω → Itotal = 30/6 = 5 A."}, {"id": 80, "bloque": "paralelo", "tipo": "calculo", "nivel": 3, "enunciado": "En un paralelo con V = 12 V, la corriente total es 4 A y hay 3 ramas iguales. ¿Cuánto vale cada resistencia?", "opciones": ["3 Ω", "4 Ω", "9 Ω", "12 Ω"], "correcta": 2, "explicacion": "Req = V/Itotal = 12/4 = 3 Ω. Como son N=3 ramas iguales: R = Req × N = 3 × 3 = 9 Ω. Comprueba: I_rama = 12/9 = 1,33 A × 3 = 4 A ✓"}, {"id": 81, "bloque": "paralelo", "tipo": "interpretacion", "nivel": 2, "enunciado": "En un paralelo con R1 = 4 Ω y R2 = 8 Ω conectadas a 8 V, ¿qué rama lleva más corriente y cuánta?", "opciones": ["R2 lleva más corriente: I2 = 8/4 = 2 A", "R1 lleva más corriente: I1 = 8/4 = 2 A", "Ambas llevan la misma corriente porque la tensión es igual", "R1 lleva más corriente: I1 = 8/8 = 1 A"], "correcta": 1, "explicacion": "I1 = V/R1 = 8/4 = 2 A; I2 = V/R2 = 8/8 = 1 A. R1 (menor resistencia) lleva más corriente. La corriente prefiere siempre el camino de menor resistencia."}, {"id": 82, "bloque": "paralelo", "tipo": "interpretacion", "nivel": 2, "enunciado": "Se tienen 3 ramas iguales en paralelo con V = 9 V y R = 18 Ω cada una. Se añade una cuarta rama igual. ¿Qué ocurre con la corriente de cada rama existente?", "opciones": ["La corriente de cada rama aumenta porque hay más ramas", "La corriente de cada rama se mantiene en 0,5 A porque V no cambia", "La corriente de cada rama disminuye porque ahora se reparte entre 4", "La corriente de cada rama se hace cero porque hay demasiadas ramas"], "correcta": 1, "explicacion": "En paralelo V es constante. I_rama = V/R = 9/18 = 0,5 A, independientemente de cuántas ramas haya. Lo que sí aumenta es la Itotal: de 1,5 A (3 ramas) a 2 A (4 ramas)."}, {"id": 83, "bloque": "paralelo", "tipo": "interpretacion", "nivel": 2, "enunciado": "Un técnico mide con el amperímetro 6 A en la línea principal de un paralelo con V = 12 V y dos ramas iguales. ¿Cuánta corriente lleva cada rama?", "opciones": ["6 A cada una", "12 A cada una", "3 A cada una", "2 A cada una"], "correcta": 2, "explicacion": "Con dos ramas iguales, la corriente se reparte a partes iguales: I_rama = Itotal / 2 = 6 / 2 = 3 A. Comprueba: R = V/I_rama = 12/3 = 4 Ω; Req = 4/2 = 2 Ω; Itotal = 12/2 = 6 A ✓"}, {"id": 84, "bloque": "paralelo", "tipo": "interpretacion", "nivel": 3, "enunciado": "En una instalación con 3 ramas en paralelo a 230 V, la Itotal es 10 A. Se conecta un nuevo aparato (R = 46 Ω) en paralelo. ¿Cuánto aumenta la Itotal?", "opciones": ["No cambia porque las demás ramas ya tienen su corriente", "Aumenta 5 A: la nueva Itotal es 15 A", "Aumenta 46 A porque R = 46 Ω", "Aumenta 2,17 A: la nueva rama consume I = 230/46 ≈ 5 A y la Itotal pasa a 15 A"], "correcta": 3, "explicacion": "La nueva rama añade: I_nueva = V/R = 230/46 = 5 A. La Itotal pasa de 10 A a 10 + 5 = 15 A. Cada rama nueva suma su propia corriente al total."}, {"id": 85, "bloque": "paralelo", "tipo": "interpretacion", "nivel": 3, "enunciado": "Comparando un circuito serie y uno paralelo con las mismas dos resistencias R1=4Ω y R2=4Ω conectadas a 8V, ¿cuál entrega más corriente total a la fuente?", "opciones": ["El serie, porque la corriente es igual en todos los puntos", "El paralelo, porque la Req es menor y por tanto la Itotal es mayor", "Ambos entregan la misma corriente total", "Depende de cuál resistencia está conectada primero"], "correcta": 1, "explicacion": "Serie: Rtotal = 8 Ω → I = 8/8 = 1 A. Paralelo: Req = 4/2 = 2 Ω → I = 8/2 = 4 A. El paralelo entrega 4 veces más corriente. La Req en paralelo siempre es menor que en serie."}, {"id": 86, "bloque": "paralelo", "tipo": "errorfrecuente", "nivel": 1, "enunciado": "Un alumno conecta R1=10Ω y R2=10Ω en paralelo y calcula Req = 10 + 10 = 20 Ω. ¿Es correcto?", "opciones": ["Sí, en paralelo también se suman las resistencias", "No, ha usado la fórmula del serie. En paralelo Req = R/N = 10/2 = 5 Ω", "No, en paralelo Req = R1 × R2 = 100 Ω", "Sí, porque ambas resistencias tienen el mismo valor"], "correcta": 1, "explicacion": "Sumar resistencias es la fórmula del SERIE. En paralelo con ramas iguales: Req = R/N = 10/2 = 5 Ω. La Req en paralelo siempre es MENOR que cualquier resistencia individual."}, {"id": 87, "bloque": "paralelo", "tipo": "errorfrecuente", "nivel": 1, "enunciado": "Un alumno dice: 'En paralelo, la tensión se reparte entre las ramas igual que en serie'. ¿Es correcto?", "opciones": ["Sí, tanto en serie como en paralelo la tensión se reparte", "No, en paralelo la tensión es IGUAL en todas las ramas; lo que se reparte es la corriente", "Sí, pero solo cuando las resistencias son iguales", "No, en paralelo no hay tensión en ninguna rama"], "correcta": 1, "explicacion": "Error frecuente: confundir qué se reparte en serie y en paralelo. En SERIE se reparte la tensión (I igual). En PARALELO se reparte la corriente (V igual)."}, {"id": 88, "bloque": "paralelo", "tipo": "errorfrecuente", "nivel": 2, "enunciado": "En un paralelo de 3 ramas de 15 Ω con V = 9 V, un alumno calcula Itotal = V / R_rama = 9/15 = 0,6 A. ¿Qué ha hecho mal?", "opciones": ["Nada, 0,6 A es la corriente total correcta", "Ha calculado la corriente de UNA rama, no la total. Itotal = 3 × 0,6 = 1,8 A", "Debería haber sumado las R: Rtotal = 45 Ω → Itotal = 9/45 = 0,2 A", "El error es que la V no es la misma en cada rama"], "correcta": 1, "explicacion": "0,6 A es la corriente de cada rama. La corriente TOTAL suma todas las ramas: Itotal = 3 × 0,6 = 1,8 A. O bien: Req = 15/3 = 5 Ω → Itotal = 9/5 = 1,8 A."}, {"id": 89, "bloque": "paralelo", "tipo": "errorfrecuente", "nivel": 2, "enunciado": "Un alumno dice: 'En paralelo la rama con más resistencia lleva más corriente porque tiene más valor'. ¿Es correcto?", "opciones": ["Sí, mayor resistencia significa mayor corriente", "Sí, pero solo si la tensión es mayor de 10 V", "No, ocurre al revés: la rama con MENOR resistencia lleva MÁS corriente", "No, todas las ramas llevan siempre la misma corriente en paralelo"], "correcta": 2, "explicacion": "I = V/R. Con la misma V en todas las ramas, la de menor R lleva más I. Ejemplo: R1=4Ω → I1=3A; R2=12Ω → I2=1A. La corriente prefiere el camino de menor resistencia."}, {"id": 90, "bloque": "paralelo", "tipo": "errorfrecuente", "nivel": 3, "enunciado": "Para calcular Req de R1=6Ω y R2=3Ω en paralelo, un alumno hace Req = (6+3)/2 = 4,5 Ω. ¿Es correcto?", "opciones": ["Sí, se promedian los valores cuando solo hay dos ramas", "No, la fórmula correcta es Req = (R1×R2)/(R1+R2) = 18/9 = 2 Ω", "No, lo correcto es Req = R1 + R2 = 9 Ω", "Sí, 4,5 Ω es la resistencia equivalente correcta del paralelo"], "correcta": 1, "explicacion": "Promediar solo funciona si las ramas son IGUALES. Para ramas distintas: Req = (R1×R2)/(R1+R2) = (6×3)/(6+3) = 18/9 = 2 Ω. Comprueba que Req (2Ω) < R menor (3Ω) ✓"}, {"id": 91, "bloque": "divisor", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Para qué sirve un divisor de tensión?", "opciones": ["Para aumentar la tensión de una fuente", "Para obtener una tensión de salida menor que la tensión de entrada usando dos resistencias en serie", "Para dividir la corriente entre dos ramas", "Para medir la resistencia de un componente"], "correcta": 1, "explicacion": "El divisor de tensión permite obtener una tensión de salida (Vout) menor que la entrada (Vin) usando dos resistencias en serie. Es muy útil para adaptar tensiones entre circuitos."}, {"id": 92, "bloque": "divisor", "tipo": "conceptual", "nivel": 1, "enunciado": "En un divisor de tensión con R1 y R2, ¿dónde se toma la tensión de salida Vout?", "opciones": ["En los extremos de R1", "Entre los extremos de la fuente de alimentación", "En los extremos de R2 (entre el punto medio y el negativo)", "En la suma de los extremos de R1 y R2"], "correcta": 2, "explicacion": "Vout se toma en los extremos de R2, es decir, entre el punto de unión de R1 y R2 y el polo negativo. La fórmula es: Vout = Vin × R2 / (R1 + R2)."}, {"id": 93, "bloque": "divisor", "tipo": "conceptual", "nivel": 1, "enunciado": "¿Cuál es la fórmula del divisor de tensión para calcular Vout?", "opciones": ["Vout = Vin × R1 / (R1 + R2)", "Vout = Vin × R2 / (R1 + R2)", "Vout = Vin × (R1 + R2) / R2", "Vout = Vin / (R1 × R2)"], "correcta": 1, "explicacion": "La fórmula del divisor de tensión es Vout = Vin × R2 / (R1 + R2). Vout es proporcional a R2 respecto a la resistencia total."}, {"id": 94, "bloque": "divisor", "tipo": "conceptual", "nivel": 1, "enunciado": "En un divisor de tensión, ¿qué ocurre con Vout si R1 = R2?", "opciones": ["Vout = Vin porque las resistencias son iguales", "Vout = 0 V porque las resistencias se anulan", "Vout = Vin / 2 porque la tensión se reparte a partes iguales", "Vout = 2 × Vin porque se suman las tensiones"], "correcta": 2, "explicacion": "Si R1 = R2: Vout = Vin × R2/(R1+R2) = Vin × R/(2R) = Vin/2. Con resistencias iguales siempre obtenemos exactamente la mitad de la tensión de entrada."}, {"id": 95, "bloque": "divisor", "tipo": "conceptual", "nivel": 2, "enunciado": "En un divisor de tensión, ¿qué ocurre con Vout si aumentamos el valor de R2 (manteniendo R1 fijo)?", "opciones": ["Vout disminuye porque hay más resistencia en R2", "Vout aumenta porque R2 representa una fracción mayor de la resistencia total", "Vout no cambia porque la tensión de entrada es la misma", "Vout se hace igual a Vin cuando R2 es muy grande"], "correcta": 1, "explicacion": "Vout = Vin × R2/(R1+R2). Si R2 aumenta, la fracción R2/(R1+R2) se acerca a 1 → Vout sube y se acerca a Vin. Cuando R2 >> R1, casi toda la tensión cae en R2."}, {"id": 96, "bloque": "divisor", "tipo": "conceptual", "nivel": 2, "enunciado": "En un divisor de tensión, ¿qué ocurre con Vout si aumentamos el valor de R1 (manteniendo R2 fijo)?", "opciones": ["Vout aumenta porque hay más resistencia total", "Vout no cambia porque R2 no varía", "Vout disminuye porque R2 representa una fracción menor de la resistencia total", "Vout se dobla cada vez que se dobla R1"], "correcta": 2, "explicacion": "Vout = Vin × R2/(R1+R2). Si R1 aumenta, el denominador crece pero R2 no → la fracción R2/(R1+R2) disminuye → Vout baja. Cuando R1 >> R2, casi toda la tensión cae en R1."}, {"id": 97, "bloque": "divisor", "tipo": "conceptual", "nivel": 2, "enunciado": "¿Por qué el divisor de tensión es en realidad un caso especial del circuito en serie?", "opciones": ["Porque usa la misma fórmula que el circuito en paralelo", "Porque R1 y R2 están en serie y cada una tiene una caída de tensión proporcional a su valor", "Porque la corriente se reparte entre R1 y R2", "Porque Vout siempre es igual a Vin"], "correcta": 1, "explicacion": "R1 y R2 están en serie: la misma corriente pasa por ambas y cada una tiene una caída V = I×R. Vout es simplemente la caída de tensión en R2, que ya conocemos del circuito serie."}, {"id": 98, "bloque": "divisor", "tipo": "conceptual", "nivel": 3, "enunciado": "Un potenciómetro de volumen funciona como divisor de tensión variable. ¿Qué ocurre con Vout cuando se gira el mando hacia el máximo?", "opciones": ["Vout se hace cero porque se corta la señal", "Vout se hace igual a Vin porque R2 ocupa toda la resistencia del potenciómetro", "Vout se dobla respecto al valor medio", "Vout no cambia porque la tensión de entrada es fija"], "correcta": 1, "explicacion": "Al girar al máximo, el cursor llega al extremo donde R2 = R_total y R1 = 0. Entonces Vout = Vin × R_total/R_total = Vin. Al mínimo, R2 = 0 → Vout = 0. El potenciómetro varía Vout entre 0 y Vin."}, {"id": 99, "bloque": "divisor", "tipo": "calculo", "nivel": 1, "enunciado": "Un divisor de tensión tiene Vin = 12 V, R1 = 6 kΩ y R2 = 6 kΩ. ¿Cuánto vale Vout?", "opciones": ["12 V", "3 V", "6 V", "9 V"], "correcta": 2, "explicacion": "Como R1 = R2: Vout = Vin / 2 = 12 / 2 = 6 V. Con resistencias iguales siempre se obtiene la mitad de Vin."}, {"id": 100, "bloque": "divisor", "tipo": "calculo", "nivel": 1, "enunciado": "Un divisor de tensión tiene Vin = 9 V, R1 = 2 kΩ y R2 = 1 kΩ. ¿Cuánto vale Vout?", "opciones": ["4,5 V", "6 V", "3 V", "1 V"], "correcta": 2, "explicacion": "Vout = Vin × R2/(R1+R2) = 9 × 1/(2+1) = 9 × 1/3 = 3 V. R2 representa 1/3 de la resistencia total, por lo que Vout = 1/3 de Vin."}, {"id": 101, "bloque": "divisor", "tipo": "calculo", "nivel": 1, "enunciado": "Un divisor de tensión tiene Vin = 12 V, R1 = 3 kΩ y R2 = 1 kΩ. ¿Cuánto vale Vout?", "opciones": ["9 V", "4 V", "3 V", "1 V"], "correcta": 2, "explicacion": "Vout = Vin × R2/(R1+R2) = 12 × 1/(3+1) = 12 × 1/4 = 3 V. R2 es 1/4 de la resistencia total → Vout = 1/4 de Vin."}, {"id": 102, "bloque": "divisor", "tipo": "calculo", "nivel": 1, "enunciado": "Un divisor de tensión tiene Vin = 10 V, R1 = 4 kΩ y R2 = 6 kΩ. ¿Cuánto vale Vout?", "opciones": ["4 V", "6 V", "5 V", "8 V"], "correcta": 1, "explicacion": "Vout = Vin × R2/(R1+R2) = 10 × 6/(4+6) = 10 × 6/10 = 6 V. R2 representa 6/10 de la resistencia total → Vout = 6 V."}, {"id": 103, "bloque": "divisor", "tipo": "calculo", "nivel": 2, "enunciado": "Un divisor de tensión tiene Vin = 15 V, R1 = 10 kΩ y R2 = 5 kΩ. ¿Cuánto vale Vout?", "opciones": ["10 V", "7,5 V", "5 V", "3 V"], "correcta": 2, "explicacion": "Vout = 15 × 5/(10+5) = 15 × 5/15 = 5 V. R2 es 1/3 de la Rtotal → Vout = 1/3 × 15 = 5 V."}, {"id": 104, "bloque": "divisor", "tipo": "calculo", "nivel": 2, "enunciado": "Se quiere Vout = 3 V desde Vin = 9 V usando R2 = 1 kΩ. ¿Qué valor debe tener R1?", "opciones": ["R1 = 1 kΩ", "R1 = 2 kΩ", "R1 = 3 kΩ", "R1 = 6 kΩ"], "correcta": 1, "explicacion": "Vout = Vin × R2/(R1+R2) → 3 = 9 × 1/(R1+1) → R1+1 = 9/3 = 3 → R1 = 2 kΩ. Despeja: R1 = R2 × (Vin/Vout - 1) = 1 × (9/3 - 1) = 1 × 2 = 2 kΩ."}, {"id": 105, "bloque": "divisor", "tipo": "calculo", "nivel": 2, "enunciado": "Se quiere Vout = 4 V desde Vin = 12 V usando R2 = 2 kΩ. ¿Qué valor debe tener R1?", "opciones": ["R1 = 2 kΩ", "R1 = 4 kΩ", "R1 = 6 kΩ", "R1 = 8 kΩ"], "correcta": 2, "explicacion": "R1 = R2 × (Vin/Vout - 1) = 2 × (12/4 - 1) = 2 × (3 - 1) = 2 × 2 = 4 kΩ. Comprueba: Vout = 12 × 2/(4+2) = 12 × 2/6 = 4 V ✓"}, {"id": 106, "bloque": "divisor", "tipo": "calculo", "nivel": 2, "enunciado": "Un divisor de tensión tiene Vin = 9 V, R1 = 6 kΩ y R2 = 3 kΩ. ¿Cuánta corriente circula por el divisor?", "opciones": ["3 mA", "1 mA", "9 mA", "0,5 mA"], "correcta": 1, "explicacion": "Rtotal = R1 + R2 = 6 + 3 = 9 kΩ = 9000 Ω → I = Vin/Rtotal = 9/9000 = 0,001 A = 1 mA. En un divisor de tensión, circula una pequeña corriente por las dos resistencias en serie."}, {"id": 107, "bloque": "divisor", "tipo": "calculo", "nivel": 2, "enunciado": "Se quiere Vout = 5 V desde Vin = 10 V. Si usamos R1 = 10 kΩ, ¿qué valor tiene R2?", "opciones": ["R2 = 5 kΩ", "R2 = 10 kΩ", "R2 = 20 kΩ", "R2 = 2 kΩ"], "correcta": 1, "explicacion": "Como Vout = Vin/2, necesitamos R1 = R2. Por tanto R2 = R1 = 10 kΩ. Comprueba: Vout = 10 × 10/(10+10) = 10 × 0,5 = 5 V ✓"}, {"id": 108, "bloque": "divisor", "tipo": "calculo", "nivel": 3, "enunciado": "Un LED necesita 2 V. Se alimenta desde 9 V usando un divisor con R2 = 1 kΩ. ¿Qué valor debe tener R1?", "opciones": ["R1 = 1 kΩ", "R1 = 2,5 kΩ", "R1 = 3,5 kΩ", "R1 = 4,5 kΩ"], "correcta": 2, "explicacion": "R1 = R2 × (Vin/Vout - 1) = 1 × (9/2 - 1) = 1 × 3,5 = 3,5 kΩ. Comprueba: Vout = 9 × 1/(3,5+1) = 9/4,5 = 2 V ✓"}, {"id": 109, "bloque": "divisor", "tipo": "calculo", "nivel": 3, "enunciado": "Un divisor tiene Vin = 12 V, R1 = 8 kΩ y R2 = 4 kΩ. ¿Cuánto vale la caída de tensión en R1?", "opciones": ["4 V", "8 V", "6 V", "12 V"], "correcta": 1, "explicacion": "Vout (caída en R2) = 12 × 4/(8+4) = 12 × 4/12 = 4 V. Caída en R1 = Vin - Vout = 12 - 4 = 8 V. O directamente: V_R1 = 12 × R1/(R1+R2) = 12 × 8/12 = 8 V."}, {"id": 110, "bloque": "divisor", "tipo": "calculo", "nivel": 3, "enunciado": "Un divisor de tensión con Vin = 6 V da Vout = 2 V. Si R2 = 2,2 kΩ, ¿cuánto vale R1?", "opciones": ["R1 = 2,2 kΩ", "R1 = 3,3 kΩ", "R1 = 4,4 kΩ", "R1 = 6,6 kΩ"], "correcta": 2, "explicacion": "R1 = R2 × (Vin/Vout - 1) = 2,2 × (6/2 - 1) = 2,2 × 2 = 4,4 kΩ. Comprueba: Vout = 6 × 2,2/(4,4+2,2) = 6 × 2,2/6,6 = 2 V ✓"}, {"id": 111, "bloque": "divisor", "tipo": "interpretacion", "nivel": 2, "enunciado": "En un divisor con Vin = 10 V, R1 = 7 kΩ y R2 = 3 kΩ, ¿cuánto vale Vout y qué fracción de Vin representa?", "opciones": ["Vout = 7 V, representa el 70% de Vin", "Vout = 3 V, representa el 30% de Vin", "Vout = 5 V, representa el 50% de Vin", "Vout = 10 V, representa el 100% de Vin"], "correcta": 1, "explicacion": "Vout = 10 × 3/(7+3) = 10 × 3/10 = 3 V = 30% de Vin. R2 representa el 30% de la Rtotal (3kΩ de 10kΩ), por lo que Vout es el 30% de Vin."}, {"id": 112, "bloque": "divisor", "tipo": "interpretacion", "nivel": 2, "enunciado": "Un sensor de temperatura NTC reduce su resistencia al calentarse. Si el sensor es R2 en un divisor con R1 fija, ¿qué ocurre con Vout cuando la temperatura sube?", "opciones": ["Vout aumenta porque el sensor está más caliente", "Vout no cambia porque Vin es constante", "Vout disminuye porque R2 baja y la fracción R2/(R1+R2) se reduce", "Vout se hace igual a Vin cuando R2 llega a cero"], "correcta": 2, "explicacion": "Si R2 (NTC) disminuye con la temperatura, la fracción R2/(R1+R2) se reduce → Vout baja. Este cambio de Vout es la señal que el circuito usa para detectar la temperatura."}, {"id": 113, "bloque": "divisor", "tipo": "interpretacion", "nivel": 2, "enunciado": "Se usa un divisor de tensión para adaptar la salida de 9 V de un sensor a los 3 V que acepta un microcontrolador. ¿Qué relación deben tener R1 y R2?", "opciones": ["R1 debe ser el doble de R2 (ej: R1=2kΩ, R2=1kΩ)", "R1 y R2 deben ser iguales", "R2 debe ser el doble de R1 (ej: R1=1kΩ, R2=2kΩ)", "R1 debe ser diez veces R2"], "correcta": 0, "explicacion": "Vout = 3 V = 9 × R2/(R1+R2) → R2/(R1+R2) = 1/3 → R1 = 2×R2. Por ejemplo R1 = 2kΩ y R2 = 1kΩ: Vout = 9 × 1/3 = 3 V ✓"}, {"id": 114, "bloque": "divisor", "tipo": "interpretacion", "nivel": 3, "enunciado": "En un divisor con Vin = 12 V, R1 = 3 kΩ y R2 = 1 kΩ, ¿qué tensión hay en los extremos de R1?", "opciones": ["3 V", "9 V", "6 V", "12 V"], "correcta": 1, "explicacion": "Vout = 12 × 1/(3+1) = 3 V (caída en R2). Caída en R1 = Vin - Vout = 12 - 3 = 9 V. Verifica: V_R1 + V_R2 = 9 + 3 = 12 V = Vin ✓"}, {"id": 115, "bloque": "divisor", "tipo": "interpretacion", "nivel": 3, "enunciado": "Un divisor de tensión tiene Vin = 5 V y da Vout = 1 V. Si se duplica Vin a 10 V manteniendo las mismas resistencias, ¿cuánto vale Vout ahora?", "opciones": ["1 V porque las resistencias no cambian", "2 V porque Vout es proporcional a Vin", "5 V porque Vout siempre es Vin/2", "0,5 V porque al subir Vin baja Vout"], "correcta": 1, "explicacion": "Vout = Vin × R2/(R1+R2). La fracción R2/(R1+R2) es fija. Si Vin se dobla, Vout también se dobla: 1 V × 2 = 2 V. El divisor mantiene siempre la misma proporción."}, {"id": 116, "bloque": "divisor", "tipo": "errorfrecuente", "nivel": 1, "enunciado": "Un alumno calcula Vout = Vin × R1/(R1+R2) con Vin=12V, R1=3kΩ y R2=1kΩ y obtiene Vout = 9 V. ¿Es correcto?", "opciones": ["Sí, la fórmula Vout = Vin × R1/(R1+R2) es la correcta", "No, la fórmula correcta es Vout = Vin × R2/(R1+R2) = 12 × 1/4 = 3 V", "No, Vout siempre debe ser menor que 5 V", "Sí, porque R1 es mayor que R2 y por eso Vout es mayor"], "correcta": 1, "explicacion": "El error es usar R1 en el numerador. Vout se toma en R2, por lo que la fórmula es Vout = Vin × R2/(R1+R2) = 12 × 1/4 = 3 V. El 9 V calculado es la caída en R1, no en R2."}, {"id": 117, "bloque": "divisor", "tipo": "errorfrecuente", "nivel": 1, "enunciado": "Un alumno dice: 'Si R1 = R2 = 4 kΩ y Vin = 8 V, entonces Vout = 8 V porque las resistencias son iguales y no cambian nada'. ¿Es correcto?", "opciones": ["Sí, si R1 = R2 la tensión de salida es igual a la de entrada", "No, si R1 = R2 entonces Vout = Vin / 2 = 4 V", "Sí, las resistencias iguales no afectan a la tensión", "No, si R1 = R2 entonces Vout = 0 V"], "correcta": 1, "explicacion": "Con R1 = R2: Vout = Vin × R2/(R1+R2) = 8 × 4/8 = 4 V = Vin/2. Resistencias iguales siempre dividen la tensión exactamente a la mitad."}, {"id": 118, "bloque": "divisor", "tipo": "errorfrecuente", "nivel": 2, "enunciado": "Un alumno quiere Vout = 6 V de Vin = 12 V y pone R1 = 6 kΩ y R2 = 6 kΩ. Luego pone R1 = 3 kΩ y R2 = 3 kΩ. ¿Cambia Vout?", "opciones": ["Sí, Vout cambia porque las resistencias son diferentes", "No, Vout sigue siendo 6 V porque la proporción R2/(R1+R2) no cambia", "Sí, Vout sube a 9 V porque las resistencias son más pequeñas", "Sí, Vout baja a 3 V porque hay menos resistencia total"], "correcta": 1, "explicacion": "Vout depende de la PROPORCIÓN, no del valor absoluto. Con R1=R2 siempre Vout = Vin/2 = 6 V, independientemente de si son 6kΩ, 3kΩ o 1kΩ. Solo cambia la corriente que circula."}, {"id": 119, "bloque": "divisor", "tipo": "errorfrecuente", "nivel": 2, "enunciado": "Un alumno calcula Vout de un divisor (Vin=10V, R1=4kΩ, R2=6kΩ) así: I = 10/4000 = 2,5 mA y luego Vout = I × R1 = 2,5 mA × 4kΩ = 10 V. ¿Qué ha hecho mal?", "opciones": ["Nada, Vout = 10 V es correcto", "Ha calculado I correctamente pero luego multiplicó por R1 en vez de R2: Vout = I × R2 = 0,0016 × 6000 = ... debe usar Rtotal para I", "Ha dividido mal: I = Vin/Rtotal = 10/10000 = 1 mA → Vout = I × R2 = 1 mA × 6kΩ = 6 V", "El error es que no se puede calcular Vout usando la corriente"], "correcta": 2, "explicacion": "I = Vin/Rtotal = 10/10000 = 1 mA. Vout = I × R2 = 0,001 × 6000 = 6 V. El alumno cometió dos errores: usó solo R1 para calcular I (en vez de Rtotal) y luego multiplicó por R1 en vez de R2."}, {"id": 120, "bloque": "divisor", "tipo": "errorfrecuente", "nivel": 3, "enunciado": "Un alumno quiere obtener Vout = 8 V de Vin = 10 V y concluye: 'Necesito que R2 sea el 80% de la Rtotal, así que pongo R1 = 2 kΩ y R2 = 8 kΩ'. ¿Es correcto el razonamiento?", "opciones": ["No, R2 debe ser siempre mayor que R1 para obtener Vout mayor que Vin/2", "Sí, el razonamiento es correcto: Vout = 10 × 8/10 = 8 V", "No, la proporción correcta es R2/(R1+R2) pero el cálculo da Vout = 10 × 8/10 = 8V solo si Rtotal = 10kΩ, lo cual sí se cumple aquí", "Sí, es correcto en el resultado, y el razonamiento de proporciones también es válido"], "correcta": 3, "explicacion": "Vout = Vin × R2/(R1+R2) = 10 × 8/(2+8) = 10 × 8/10 = 8 V ✓. El razonamiento del alumno es correcto: si R2 es el 80% de Rtotal, Vout es el 80% de Vin. Pensar en proporciones es una forma válida y útil."}];
+
+// Estado
+const tNiveles = new Set([1,2,3]);
+const tTipos   = new Set(['conceptual','calculo','interpretacion','errorfrecuente']);
+let tTimerSec = EXAM_TIME_PER_QUESTION;
+let tPreguntas = [], tIdx = 0;
+let tOk = 0, tFail = 0, tBlank = 0;
+let tPuntos = 0;           // aciertos - fallos/3
+let tRespondidas = [];
+let tAnswered = false;
+let timerInterval = null;
+let timerLeft = 0;
+let examFocusLosses = 0;
+let examPenaltyPerFocus = 0.25;
+let examStarted = false;
+let examAttemptCode = '';
+
+const BLOQUE_LABELS = {ohm:'⚡ Ohm', serie:'🔗 Serie', paralelo:'⚡ Paralelo', divisor:'🔌 Divisor'};
+const BLOQUE_CLASS  = {ohm:'bb-ohm', serie:'bb-serie', paralelo:'bb-paralelo', divisor:'bb-divisor'};
+const NIVEL_LABELS  = {1:'🟢 Básico', 2:'🟠 Medio', 3:'🔴 Avanzado'};
+const NIVEL_CLASS   = {1:'nivel-1', 2:'nivel-2', 3:'nivel-3'};
+const TIPO_LABELS   = {conceptual:'💡 Conceptual', calculo:'🔢 Cálculo', interpretacion:'🔍 Interpretación', errorfrecuente:'⚠️ Error frecuente'};
+const LETRAS = ['A','B','C','D'];
+
+// ── Filtros ──────────────────────────────────────────
+
+function getPoolByBlock(bloque) {
+  return BANCO.filter(p => p.bloque === bloque && tNiveles.has(p.nivel) && tTipos.has(p.tipo));
+}
+function buildBalancedExam() {
+  const poolOhm = getPoolByBlock('ohm');
+  const poolSerie = getPoolByBlock('serie');
+  const poolPar = getPoolByBlock('paralelo');
+  const poolDiv = getPoolByBlock('divisor');
+  const needed = { ohm:10, serie:7, paralelo:7, divisor:6 };
+  if (poolOhm.length < needed.ohm || poolSerie.length < needed.serie || poolPar.length < needed.paralelo || poolDiv.length < needed.divisor) {
+    return { ok:false, msg:'No hay suficientes preguntas para generar el examen fijo de 30 preguntas (10 de Ohm, 7 de Serie, 7 de Paralelo y 6 de Divisor) con los filtros actuales de nivel y tipo.' };
+  }
+  const pick = (arr, n) => shuffleArray(arr).slice(0, n);
+  let selected = [
+    ...pick(poolOhm, needed.ohm),
+    ...pick(poolSerie, needed.serie),
+    ...pick(poolPar, needed.paralelo),
+    ...pick(poolDiv, needed.divisor)
+  ];
+  selected = shuffleArray(selected);
+  return { ok:true, preguntas:selected.map(q => shuffleQuestionOptions(q)) };
+}
+
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function shuffleQuestionOptions(q) {
+
+  const pairs = q.opciones.map((opt, idx) => ({ opt, idx }));
+  const shuffled = shuffleArray(pairs);
+  return {
+    ...JSON.parse(JSON.stringify(q)),
+    opciones: shuffled.map(x => x.opt),
+    correcta: shuffled.findIndex(x => x.idx === q.correcta)
+  };
+}
+
+// ── Cálculo nota ─────────────────────────────────────
+function calcNota(puntos, n) {
+  const raw  = Math.max(0, puntos);        // no baja de 0 puntos
+  const nota = Math.min(10, (raw / n) * 10);
+  return nota;
+}
+
+// ── Iniciar ──────────────────────────────────────────
+function startTest() {
+  const student = document.getElementById('examStudentName')?.value.trim();
+  const course = '1º CFGB';
+  const moduleName = 'Equipos Eléctricos y Electrónicos';
+  if (!student || !course) {
+    showExamAlert('Debes rellenar nombre y curso antes de empezar el test.');
+    return;
+  }
+  if (!isPracticeUnlocked()) {
+    showExamAlert('🔒 Todavía no puedes iniciar el test. Supera el nivel 4 de práctica en los 4 bloques primero.');
+    return;
+  }
+  hideExamAlert();
+  examAttemptCode = makeAttemptCode();
+  document.body.classList.add('exam-running');
+  document.querySelectorAll('.section-page').forEach(s => s.classList.remove('active'));
+  const secTest = document.getElementById('sec-test'); if (secTest) secTest.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  const examBuild = buildBalancedExam();
+  if (!examBuild.ok) { alert(examBuild.msg); return; }
+  tPreguntas = examBuild.preguntas;
+  tIdx = 0; tOk = 0; tFail = 0; tBlank = 0; tPuntos = 0;
+  tRespondidas = []; tAnswered = false;
+  examFocusLosses = 0;
+  examStarted = true;
+  const aw = document.getElementById('abandonWarning');
+  if (aw) aw.remove();
+  updateFocusCounter();
+  document.getElementById('testSetup').style.display   = 'none';
+  document.getElementById('testResults').style.display = 'none';
+  document.getElementById('testActive').style.display  = 'block';
+  enterExamFullscreen();
+  renderQuestion();
+}
+function showSetup() {
+  clearTimerInterval();
+  examStarted = false;
+  if (_focusLossTimer) { clearTimeout(_focusLossTimer); _focusLossTimer = null; }
+  if (_visLossTimer) { clearTimeout(_visLossTimer); _visLossTimer = null; }
+  if (_fsLossTimer) { clearTimeout(_fsLossTimer); _fsLossTimer = null; }
+  document.body.classList.remove('exam-running');
+  updateFullscreenBadge();
+  document.getElementById('testSetup').style.display   = 'block';
+  document.getElementById('testActive').style.display  = 'none';
+  document.getElementById('testResults').style.display = 'none';
+  const aw = document.getElementById('abandonWarning');
+  if (aw) aw.remove();
+}
+function abandonTest() {
+  var bar = document.getElementById('abandonWarning');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'abandonWarning';
+    bar.style.cssText = 'background:var(--color-warning-highlight,#f5e6da);border:1.5px solid var(--color-warning,#964219);border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:0.9rem;color:var(--color-warning,#964219)';
+    var btnSi = document.createElement('button');
+    btnSi.type = 'button';
+    btnSi.textContent = 'Sí, abandonar';
+    btnSi.style.cssText = 'background:var(--color-warning,#964219);color:#fff;border:none;border-radius:6px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:0.88rem';
+    btnSi.onclick = function(){
+      if (_focusLossTimer) { clearTimeout(_focusLossTimer); _focusLossTimer = null; }
+      if (_visLossTimer)   { clearTimeout(_visLossTimer);   _visLossTimer   = null; }
+      if (_fsLossTimer)    { clearTimeout(_fsLossTimer);    _fsLossTimer    = null; }
+      showSetup();
+    };
+    var btnNo = document.createElement('button');
+    btnNo.type = 'button';
+    btnNo.textContent = 'Cancelar';
+    btnNo.style.cssText = 'background:transparent;border:1.5px solid var(--color-warning,#964219);border-radius:6px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:0.88rem;color:var(--color-warning,#964219)';
+    btnNo.onclick = function(){ bar.remove(); };
+    var msg = document.createElement('span');
+    msg.style.fontWeight = '700';
+    msg.textContent = '⚠️ ¿Abandonar el test? Se perderá el progreso y las preguntas se reiniciarán.';
+    bar.appendChild(msg);
+    bar.appendChild(btnSi);
+    bar.appendChild(btnNo);
+    var nav = document.querySelector('.test-nav-row');
+    if (nav && nav.parentNode) nav.parentNode.insertBefore(bar, nav);
+    else document.getElementById('testActive').prepend(bar);
+  }
+}
+function restartSameConfig() { startTest(); }
+
+
+
+function makeAttemptCode() {
+  const d = new Date();
+  const stamp = d.getFullYear().toString().slice(-2)
+    + String(d.getMonth()+1).padStart(2,'0')
+    + String(d.getDate()).padStart(2,'0') + '-'
+    + String(d.getHours()).padStart(2,'0')
+    + String(d.getMinutes()).padStart(2,'0')
+    + String(d.getSeconds()).padStart(2,'0');
+  const rand = Math.random().toString(36).slice(2,8).toUpperCase();
+  return 'EX-' + stamp + '-' + rand;
+}
+async function enterExamFullscreen() {
+  try {
+    const el = document.documentElement;
+    const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement
+                      || document.mozFullScreenElement || document.msFullscreenElement;
+    if (!isFullscreen) {
+      const requestFn = el.requestFullscreen
+                     || el.webkitRequestFullscreen
+                     || el.mozRequestFullScreen
+                     || el.msRequestFullscreen;
+      if (requestFn) {
+        await requestFn.call(el);
+      }
+      // Si no existe ninguna API de fullscreen (algunos WebViews Android),
+      // continuamos silenciosamente sin mostrar error.
+    }
+    updateFullscreenBadge();
+  } catch (e) {
+    // Error silencioso: el examen continúa sin pantalla completa
+    updateFullscreenBadge();
+  }
+}
+function updateFullscreenBadge() {
+  const el = document.getElementById('fullscreenBadge');
+  if (!el) return;
+  // Si el dispositivo no soporta ninguna API de pantalla completa, ocultar el badge
+  const de = document.documentElement;
+  const fsSupported = !!(de.requestFullscreen || de.webkitRequestFullscreen
+                      || de.mozRequestFullScreen || de.msRequestFullscreen);
+  if (!fsSupported) { el.style.display = 'none'; return; }
+  if (!examStarted) { el.style.display = 'none'; return; }
+  const on = !!(document.fullscreenElement || document.webkitFullscreenElement
+              || document.mozFullScreenElement || document.msFullscreenElement);
+  el.style.display = 'inline-flex';
+  el.textContent = on ? '🖥️ Pantalla completa activa' : '⚠️ No está en pantalla completa';
+  el.style.background = on ? 'var(--color-ok-light)' : 'var(--color-error-light)';
+  el.style.color = on ? 'var(--color-ok)' : '#7b241c';
+}
+['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(evt => {
+  document.addEventListener(evt, () => {
+    updateFullscreenBadge();
+    const inFs = !!(document.fullscreenElement || document.webkitFullscreenElement
+                  || document.mozFullScreenElement || document.msFullscreenElement);
+    if (examStarted && !inFs) {
+      // Esperar 2s antes de penalizar: evita falsos positivos por teclado virtual en Android
+      _fsLossTimer = setTimeout(() => {
+        const stillOut = !(document.fullscreenElement || document.webkitFullscreenElement
+                         || document.mozFullScreenElement || document.msFullscreenElement);
+        if (examStarted && stillOut) {
+          registerFocusLoss('salida');
+          showExamAlert('⚠️ Has salido de la pantalla del examen. Se ha aplicado una penalización de −0,25 puntos. Incidencias acumuladas: ' + examFocusLosses + '.');
+        }
+      }, 2000);
+    } else {
+      // Volvió a pantalla completa antes de los 2s → cancelar penalización pendiente
+      if (_fsLossTimer) { clearTimeout(_fsLossTimer); _fsLossTimer = null; }
+    }
+  });
+});
+
+function showExamAlert(msg) {
+  const el = document.getElementById('examAlert');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'exam-alert warn';
+}
+function hideExamAlert() {
+  const el = document.getElementById('examAlert');
+  if (!el) return;
+  el.textContent = '';
+  el.className = 'exam-alert';
+}
+function updateFocusCounter() {
+  const el = document.getElementById('focusCounter');
+  if (!el) return;
+  el.style.display = examStarted ? 'inline-flex' : 'none';
+  el.textContent = '⚠️ Foco: ' + examFocusLosses;
+  updateFullscreenBadge();
+}
+
+// Timers de gracia: evitan penalizar salidas breves (notificaciones, teclado Android...)
+let _focusLossTimer = null;
+let _visLossTimer   = null;
+let _fsLossTimer    = null;
+
+function registerFocusLoss(reason) {
+  if (!examStarted || tIdx >= tPreguntas.length) return;
+  examFocusLosses++;
+  tPuntos -= examPenaltyPerFocus;
+  updateScoreLive();
+  updateFocusCounter();
+  showExamAlert('⚠️ Has salido de la pantalla del examen. Se ha aplicado una penalización de −0,25 puntos. Incidencias acumuladas: ' + examFocusLosses + '.');
+}
+
+// blur/focus — ignora si el alumno vuelve en menos de 2 s
+window.addEventListener('blur', () => {
+  if (!examStarted) return;
+  _focusLossTimer = setTimeout(() => registerFocusLoss('salida'), 2000);
+});
+window.addEventListener('focus', () => {
+  if (_focusLossTimer) { clearTimeout(_focusLossTimer); _focusLossTimer = null; }
+});
+
+// visibilitychange — ignora si el alumno vuelve en menos de 2 s
+document.addEventListener('visibilitychange', () => {
+  if (!examStarted) return;
+  if (document.hidden) {
+    _visLossTimer = setTimeout(() => {
+      if (document.hidden) registerFocusLoss('salida');
+    }, 2000);
+  } else {
+    if (_visLossTimer) { clearTimeout(_visLossTimer); _visLossTimer = null; }
+  }
+});
+document.addEventListener('contextmenu', e => {
+  if (examStarted) { e.preventDefault(); showExamAlert('Botón derecho bloqueado durante el examen.'); }
+});
+document.addEventListener('copy', e => {
+  if (examStarted) { e.preventDefault(); showExamAlert('Copiar está bloqueado durante el examen.'); }
+});
+document.addEventListener('cut', e => {
+  if (examStarted) { e.preventDefault(); showExamAlert('Cortar está bloqueado durante el examen.'); }
+});
+document.addEventListener('paste', e => {
+  if (examStarted) { e.preventDefault(); showExamAlert('Pegar está bloqueado durante el examen.'); }
+});
+document.addEventListener('keydown', e => {
+  if (!examStarted) return;
+  const key = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && ['c','v','x','a','p','s','u'].includes(key)) {
+    e.preventDefault();
+    showExamAlert('Atajo de teclado bloqueado durante el examen.');
+  }
+  if (key === 'f12') {
+    e.preventDefault();
+    showExamAlert('Acción bloqueada durante el examen.');
+  }
+});
+
+// ── Temporizador ─────────────────────────────────────
+function clearTimerInterval() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+function startTimer() {
+  const el = document.getElementById('testTimer');
+  if (!tTimerSec) { el.style.display = 'none'; return; }
+  el.style.display = 'inline-flex';
+  timerLeft = tTimerSec;
+  renderTimer();
+  timerInterval = setInterval(() => {
+    timerLeft--;
+    renderTimer();
+    if (timerLeft <= 0) { clearTimerInterval(); autoBlank(); }
+  }, 1000);
+}
+function renderTimer() {
+  const el = document.getElementById('testTimer');
+  el.textContent = '⏱ ' + timerLeft + 's';
+  el.className = 'test-timer' +
+    (timerLeft <= 10 ? ' danger' : timerLeft <= 20 ? ' warn' : '');
+}
+function autoBlank() { answerBlank(); }
+
+// ── Render pregunta ───────────────────────────────────
+function renderQuestion() {
+  clearTimerInterval();
+  const p   = tPreguntas[tIdx];
+  const tot = tPreguntas.length;
+  tAnswered = false;
+
+  document.getElementById('testProgTxt').textContent = 'Pregunta ' + (tIdx+1) + ' de ' + tot;
+  updateScoreLive();
+  document.getElementById('testProgBar').style.width = ((tIdx/tot)*100).toFixed(0) + '%';
+
+  const bb = document.getElementById('tBadgeBloque');
+  bb.textContent = BLOQUE_LABELS[p.bloque] || p.bloque;
+  bb.className   = 'test-bloque-badge ' + (BLOQUE_CLASS[p.bloque]||'');
+  const nb = document.getElementById('tBadgeNivel');
+  nb.textContent = NIVEL_LABELS[p.nivel] || 'N'+p.nivel;
+  nb.className   = 'nivel-badge ' + (NIVEL_CLASS[p.nivel]||'');
+  document.getElementById('tBadgeTipo').textContent = TIPO_LABELS[p.tipo] || p.tipo;
+  document.getElementById('tIdNum').textContent     = p.id;
+  document.getElementById('testEnunciado').textContent = (tIdx+1) + '. ' + p.enunciado;
+
+  const container = document.getElementById('testOptions');
+  container.innerHTML = '';
+  p.opciones.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'test-option';
+    btn.innerHTML = '<span class="opt-letter">' + LETRAS[i] + '</span><span>' + opt + '</span>';
+    btn.onclick = () => selectAnswer(i);
+    container.appendChild(btn);
+  });
+
+  document.getElementById('testExplanation').style.display = 'none';
+  document.getElementById('btnNextQ').style.display  = 'none';
+  document.getElementById('btnBlank').style.display  = 'inline-block';
+  startTimer();
+}
+
+function updateScoreLive() {
+  const nota = calcNota(tPuntos, tPreguntas.length);
+  document.getElementById('tSOk').textContent   = tOk + ' ✓';
+  document.getElementById('tSFail').textContent = tFail + ' ✗';
+  document.getElementById('tSNota').textContent = 'Nota: ' + nota.toFixed(1);
+  // Actualizar el blanco count inline (entre fail y nota)
+  const blancos = tIdx - tOk - tFail;
+  const spans = document.querySelectorAll('.score-live span');
+  if (spans[2]) spans[2].textContent = blancos + ' —';
+}
+
+// ── Responder ─────────────────────────────────────────
+function selectAnswer(idx) {
+  if (tAnswered) return;
+  clearTimerInterval();
+  tAnswered = true;
+  const p = tPreguntas[tIdx];
+  const correcto = (idx === p.correcta);
+
+  document.querySelectorAll('.test-option').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === p.correcta) btn.classList.add('correct');
+    else if (i === idx && !correcto) btn.classList.add('wrong');
+  });
+
+  if (correcto) { tOk++;   tPuntos += 1; }
+  else          { tFail++; tPuntos -= 1/3; }
+  updateScoreLive();
+  tRespondidas.push({ id:p.id, enunciado:p.enunciado, bloque:p.bloque, estado: correcto ? 'ok' : 'fail', explicacion:p.explicacion });
+
+  const expDiv = document.getElementById('testExplanation');
+  if (FEEDBACK_IMMEDIATE) {
+    expDiv.innerHTML = '<strong>' + (correcto ? '✅ ¡Correcto! (+1)' : '❌ Incorrecto (−⅓)') + '</strong> — ' + p.explicacion;
+    expDiv.style.display = 'block';
+  } else {
+    expDiv.style.display = 'none';
+  }
+
+  document.getElementById('btnBlank').style.display = 'none';
+  const btnNext = document.getElementById('btnNextQ');
+  btnNext.style.display   = 'inline-block';
+  btnNext.textContent     = (tIdx+1 < tPreguntas.length) ? 'Siguiente →' : '📊 Ver resultados';
+}
+
+function answerBlank() {
+  if (tAnswered) return;
+  clearTimerInterval();
+  tAnswered = true;
+  const p = tPreguntas[tIdx];
+
+  document.querySelectorAll('.test-option').forEach(btn => {
+    btn.disabled = true;
+    if (btn.querySelector('.opt-letter') &&
+        LETRAS.indexOf(btn.querySelector('.opt-letter').textContent) === p.correcta)
+      btn.classList.add('show-correct');
+  });
+
+  tBlank++;
+  // tPuntos no cambia (en blanco = 0)
+  updateScoreLive();
+  tRespondidas.push({ id:p.id, enunciado:p.enunciado, bloque:p.bloque, estado:'blank', explicacion:p.explicacion });
+
+  const expDiv = document.getElementById('testExplanation');
+  if (FEEDBACK_IMMEDIATE) {
+    expDiv.innerHTML = '<strong>⬜ En blanco (0 puntos)</strong> — La respuesta correcta era <strong>' +
+      LETRAS[p.correcta] + ': ' + p.opciones[p.correcta] + '</strong>. ' + p.explicacion;
+    expDiv.style.display = 'block';
+  } else {
+    expDiv.style.display = 'none';
+  }
+
+  document.getElementById('btnBlank').style.display = 'none';
+  const btnNext = document.getElementById('btnNextQ');
+  btnNext.style.display = 'inline-block';
+  btnNext.textContent   = (tIdx+1 < tPreguntas.length) ? 'Siguiente →' : '📊 Ver resultados';
+}
+
+function nextQuestion() {
+  tIdx++;
+  if (tIdx >= tPreguntas.length) { showResults(); return; }
+  renderQuestion();
+}
+
+
+function printResultPdf() {
+  hideExamAlert();
+  const code = examAttemptCode || 'resultado';
+  const title = 'resultado-test-electricidad-' + code;
+  const originalTitle = document.title;
+  document.title = title;
+  window.print();
+  setTimeout(() => { document.title = originalTitle; }, 500);
+}
+
+
+
+// ── Resultados ────────────────────────────────────────
+function showResults() {
+  if (_focusLossTimer) { clearTimeout(_focusLossTimer); _focusLossTimer = null; }
+  if (_visLossTimer) { clearTimeout(_visLossTimer); _visLossTimer = null; }
+  if (_fsLossTimer) { clearTimeout(_fsLossTimer); _fsLossTimer = null; }
+  clearTimerInterval();
+  document.getElementById('testActive').style.display  = 'none';
+  document.getElementById('testResults').style.display = 'block';
+  document.getElementById('testProgBar').style.width   = '100%';
+
+  const n    = tPreguntas.length;
+  // Recalcular puntos desde los componentes individuales para garantizar consistencia visual
+  const puntosBase    = tOk - tFail / 3;
+  const penalizFoco   = examFocusLosses * examPenaltyPerFocus;
+  const puntosReales  = puntosBase - penalizFoco;
+  const puntosPos     = Math.max(0, puntosReales);
+  const nota          = calcNota(puntosPos, n);
+
+  // Nota grande
+  const notaEl = document.getElementById('resNota');
+  notaEl.textContent = nota.toFixed(1);
+  notaEl.style.color = nota >= 5 ? 'var(--color-ok)' : 'var(--color-error)';
+
+  // Datos crudos
+  document.getElementById('resRaw').textContent =
+    tOk + ' correctas · ' + tFail + ' incorrectas · ' + tBlank + ' en blanco · ' + examFocusLosses + ' salidas del examen';
+  const student = document.getElementById('examStudentName')?.value.trim() || '—';
+  const course = '1º CFGB';
+  const moduleName = 'Equipos Eléctricos y Electrónicos';
+  document.getElementById('printStudentName').textContent = student;
+  document.getElementById('printCourse').textContent = course;
+  document.getElementById('printDate').textContent = new Date().toLocaleString('es-ES');
+  document.getElementById('printGrade').textContent = nota.toFixed(1);
+  document.getElementById('printFocusIncidents').textContent = String(examFocusLosses);
+  document.getElementById('printAttemptCode').textContent = examAttemptCode || '—';
+  examStarted = false;
+  document.body.classList.remove('exam-running');
+  updateFullscreenBadge();
+
+  // Mensaje
+  const msgs = [[9,'🎉 Sobresaliente. ¡Dominio excelente!'],[7,'👏 Notable. Muy buen nivel.'],
+    [5,'👍 Aprobado. Repasa los errores.'],[3,'😐 Suspenso rasante. Queda trabajo.'],
+    [0,'📚 Necesitas repasar en profundidad. ¡Ánimo!']];
+  document.getElementById('resMsg').textContent = msgs.find(m => nota >= m[0])[1];
+  const printBtn = document.getElementById('btnPrintPdf');
+  if (printBtn) printBtn.style.display = 'inline-block';
+
+  // Fórmula explicada
+  const focusPart = examFocusLosses > 0
+    ? ' − ' + examFocusLosses + '×' + examPenaltyPerFocus.toFixed(2)
+    : '';
+  const focusLabel = examFocusLosses > 0
+    ? ' − Incidencias×' + examPenaltyPerFocus.toFixed(2)
+    : '';
+  document.getElementById('resFormula').innerHTML =
+    'Fórmula de corrección: <strong>Puntos = Aciertos − Fallos÷3' + focusLabel + '</strong><br>' +
+    tOk + ' − ' + tFail + '/3' + focusPart +
+    ' = <strong>' + puntosReales.toFixed(2) + ' pts</strong>' +
+    (puntosReales < 0 ? ' → mínimo 0 pts' : '') +
+    ' &nbsp;→&nbsp; Nota = (' + puntosPos.toFixed(2) + ' / ' + n + ') × 10 = <strong>' + nota.toFixed(1) + '</strong>';
+
+  // Desglose por bloque
+  const bloques = {};
+  tRespondidas.forEach(r => {
+    if (!bloques[r.bloque]) bloques[r.bloque] = {ok:0, fail:0, blank:0, total:0};
+    bloques[r.bloque].total++;
+    if (r.estado === 'ok') bloques[r.bloque].ok++;
+    else if (r.estado === 'fail') bloques[r.bloque].fail++;
+    else bloques[r.bloque].blank++;
+  });
+  const orderedBlocks = ['ohm','serie','paralelo','divisor'];
+  document.getElementById('resBreakdown').innerHTML =
+    orderedBlocks.filter(b => bloques[b]).map((b) => {
+      const d = bloques[b];
+      const pts  = Math.max(0, d.ok - d.fail/3);
+      const nota_b = Math.min(10, (pts / d.total) * 10);
+      return '<div class="result-blk ' + (nota_b >= 5 ? 'pass' : 'fail') + '">' +
+        '<div class="blk-name">' + (BLOQUE_LABELS[b]||b) + '</div>' +
+        '<div class="blk-nota">' + nota_b.toFixed(1) + '</div>' +
+        '<div class="blk-stats">' + d.ok + '✓ ' + d.fail + '✗ ' + d.blank + '—</div>' +
+        '</div>';
+    }).join('');
+  const tableRows = orderedBlocks.filter(b => bloques[b]).map((b) => {
+      const d = bloques[b];
+      const pts = Math.max(0, d.ok - d.fail/3);
+      const nota_b = Math.min(10, (pts / d.total) * 10);
+      return '<tr>' +
+        '<td>' + (BLOQUE_LABELS[b]||b) + '</td>' +
+        '<td>' + d.ok + '</td>' +
+        '<td>' + d.fail + '</td>' +
+        '<td>' + d.blank + '</td>' +
+        '<td>' + pts.toFixed(2) + '</td>' +
+        '<td class="' + (nota_b >= 5 ? 'block-pass' : 'block-fail') + '">' + nota_b.toFixed(1) + '</td>' +
+        '</tr>';
+    });
+  tableRows.push(
+    '<tr class="block-total">' +
+      '<td>TOTAL</td>' +
+      '<td>' + tOk + '</td>' +
+      '<td>' + tFail + '</td>' +
+      '<td>' + tBlank + '</td>' +
+      '<td>' + puntosPos.toFixed(2) + '</td>' +
+      '<td class="' + (nota >= 5 ? 'block-pass' : 'block-fail') + '">' + nota.toFixed(1) + '</td>' +
+    '</tr>'
+  );
+  document.getElementById('resBlockTableBody').innerHTML = tableRows.join('');
+
+  // Historial
+  const iconos = {ok:'✅', fail:'❌', blank:'⬜'};
+  document.getElementById('resHistory').innerHTML = tRespondidas.map((r, i) =>
+    '<div class="history-row">' +
+    '<span class="h-num">' + (i+1) + '</span>' +
+    '<span class="h-q">' + r.enunciado.substring(0,75) + (r.enunciado.length>75?'…':'') + '</span>' +
+    '<span class="h-blk ' + (BLOQUE_CLASS[r.bloque]||'') + '">' + (BLOQUE_LABELS[r.bloque]||r.bloque) + '</span>' +
+    '<span class="h-ok">' + (iconos[r.estado]||'?') + '</span>' +
+    '</div>' +
+    '<div style="font-size:0.82rem;color:var(--color-text-muted);padding:0 0 8px 34px;line-height:1.45">' + (r.explicacion||'') + '</div>'
+  ).join('');
+}
+
+
+// ============ PRÁCTICA GUIADA ============
+// --- Desbloqueo del test basado en práctica guiada ---
+const PRACTICE_REQUIRED_LEVEL = 4;
+const practiceMaxLevel = { ohm: 0, serie: 0, paralelo: 0, divisor: 0 };
+
+function isPracticeUnlocked(){
+  return practiceMaxLevel.ohm >= PRACTICE_REQUIRED_LEVEL &&
+         practiceMaxLevel.serie >= PRACTICE_REQUIRED_LEVEL &&
+         practiceMaxLevel.paralelo >= PRACTICE_REQUIRED_LEVEL &&
+         practiceMaxLevel.divisor >= PRACTICE_REQUIRED_LEVEL;
+}
+
+function updateTestUnlockUI(){
+  const info  = document.getElementById('testUnlockInfo');
+  const badge = document.getElementById('testUnlockBadge');
+  const btn   = document.getElementById('btnStartTest');
+  if(!info || !badge || !btn) return;
+
+  const labels = { ohm:'Ohm', serie:'Serie', paralelo:'Paralelo', divisor:'Divisor' };
+  const parts = Object.keys(practiceMaxLevel).map(k => `${labels[k]} (${Math.min(practiceMaxLevel[k], PRACTICE_REQUIRED_LEVEL)}/${PRACTICE_REQUIRED_LEVEL})`);
+
+  if(isPracticeUnlocked()){
+    info.innerHTML = '🎉 <strong>Test de recuperación activado.</strong> Ya has llegado al nivel 4 en los cuatro bloques de práctica.';
+    badge.textContent = '✅ Práctica mínima completada';
+    badge.style.display = 'inline-flex';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+    btn.title = 'Empezar test de recuperación';
+  } else {
+    info.innerHTML = '🔒 Para desbloquear el test debes alcanzar al menos el <strong>nivel 4</strong> en estos bloques de práctica.<br><span style="font-size:0.88em;color:var(--color-text-muted)">' + parts.join(' · ') + '</span>';
+    badge.textContent = 'Bloqueado por práctica incompleta';
+    badge.style.display = 'none';
+    btn.disabled = true;
+    btn.style.opacity = '0.45';
+    btn.style.cursor = 'not-allowed';
+    btn.title = 'Completa primero la práctica hasta nivel 4 en todos los bloques';
+  }
+}
+
+let practiceBlock = 'ohm';
+let practiceLevel = 1;
+let practiceData = null;
+
+const PRACTICE_BLOCK_LABELS = {
+  ohm:'Ley de Ohm',
+  serie:'Circuito en serie',
+  paralelo:'Circuito en paralelo',
+  divisor:'Divisor de tensión'
+};
+
+function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function round2(n){ return Math.round(n*100)/100; }
+function approxEqual(a,b,tol=0.03){ return Math.abs(a-b) <= Math.max(tol, Math.abs(b)*0.03); }
+function formatEsNumber(value){
+  if (typeof value !== 'number' || !Number.isFinite(value)) return value;
+  const rounded = Math.round(value * 100) / 100;
+  return String(rounded).replace('.', ',');
+}
+
+function formatEsText(text){
+  return String(text).replace(/(\d+)\.(\d+)/g, '$1,$2');
+}
+
+function showPracticeBlock(block, btn){
+  practiceBlock = block;
+  practiceLevel = 1;
+  document.querySelectorAll('.practice-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderPracticeExercise();
+  updateTestUnlockUI();
+  scrollPracticeIntoView();
+}
+
+function scrollPracticeIntoView(){
+  const el = document.getElementById('practiceStatement');
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function setPracticeLevel(level){
+  practiceLevel = level;
+  renderPracticeExercise();
+  scrollPracticeIntoView();
+}
+
+function updatePracticeLevels(){
+  for(let i=1;i<=5;i++){ const btn=document.getElementById('pl'+i); if(!btn) continue; btn.classList.toggle('active', i===practiceLevel); btn.setAttribute('aria-current', i===practiceLevel ? 'true' : 'false'); }
+  document.getElementById('practiceIndex').textContent = String(practiceLevel);
+  document.getElementById('practiceBlockName').textContent = PRACTICE_BLOCK_LABELS[practiceBlock];
+}
+
+function generatePractice(){
+  if(practiceBlock === 'ohm') return generatePracticeOhm(practiceLevel);
+  if(practiceBlock === 'serie') return generatePracticeSerie(practiceLevel);
+  if(practiceBlock === 'paralelo') return generatePracticeParalelo(practiceLevel);
+  return generatePracticeDivisor(practiceLevel);
+}
+
+function generatePracticeOhm(level){
+  if(level===1){
+    const V = randInt(6,24), R = randInt(2,12), I = round2(V/R);
+    return {help:'Aplica la Ley de Ohm: I = V / R.', statement:`Una resistencia de ${R} Ω se conecta a una fuente de ${V} V. Calcula la intensidad que circula.`, fields:[{key:'i',label:'Intensidad I',unit:'A'}], solution:`I = V / R = ${V} / ${R} = ${I} A`, answers:{i:I}};
+  }
+  if(level===2){
+    const I = randInt(1,6), R = randInt(3,20), V = I*R;
+    return {help:'Recuerda: V = I × R.', statement:`Por una resistencia circulan ${I} A y su valor es ${R} Ω. Calcula la tensión aplicada.`, fields:[{key:'v',label:'Tensión V',unit:'V'}], solution:`V = I × R = ${I} × ${R} = ${V} V`, answers:{v:V}};
+  }
+  if(level===3){
+    const V = randInt(12,48), I = [0.5,1,1.5,2,2.5,3][randInt(0,5)], R = round2(V/I);
+    return {help:'Despeja la resistencia: R = V / I.', statement:`Un receptor trabaja con ${V} V y absorbe ${I} A. Calcula su resistencia.`, fields:[{key:'r',label:'Resistencia R',unit:'Ω'}], solution:`R = V / I = ${V} / ${I} = ${R} Ω`, answers:{r:R}};
+  }
+  if(level===4){
+    const R = randInt(4,12), V1 = randInt(6,12), V2 = V1*2, I1 = round2(V1/R), I2 = round2(V2/R);
+    return {help:'Con R constante, si aumenta V también aumenta I.', statement:`Una resistencia de ${R} Ω recibe primero ${V1} V y después ${V2} V. Calcula la intensidad en ambos casos.`, fields:[{key:'i1',label:'Intensidad inicial',unit:'A'},{key:'i2',label:'Intensidad final',unit:'A'}], solution:`I1 = ${V1}/${R} = ${I1} A; I2 = ${V2}/${R} = ${I2} A`, answers:{i1:I1,i2:I2}};
+  }
+  const V = randInt(9,24), R1 = randInt(3,8), R2 = R1*2, I1 = round2(V/R1), I2 = round2(V/R2);
+  return {help:'Con V constante, si la resistencia aumenta, la corriente disminuye.', statement:`Con una misma fuente de ${V} V se conectan dos resistencias: R1 = ${R1} Ω y R2 = ${R2} Ω. Calcula la corriente en cada caso.`, fields:[{key:'i1',label:'Corriente con R1',unit:'A'},{key:'i2',label:'Corriente con R2',unit:'A'}], solution:`I1 = ${V}/${R1} = ${I1} A; I2 = ${V}/${R2} = ${I2} A`, answers:{i1:I1,i2:I2}};
+}
+
+function generatePracticeSerie(level){
+  const Vt = randInt(12,24), R1 = randInt(4,12), R2 = randInt(4,12), R3 = randInt(4,12);
+  const Rt = R1+R2+R3, I = round2(Vt/Rt), V1 = round2(I*R1), V2 = round2(I*R2), V3 = round2(I*R3);
+  if(level===1) return {help:'En serie: Rtotal = R1 + R2 + R3.', statement:`Tres resistencias en serie tienen valores ${R1} Ω, ${R2} Ω y ${R3} Ω. Calcula la resistencia equivalente.`, fields:[{key:'rt',label:'R equivalente',unit:'Ω'}], solution:`Rtotal = ${R1} + ${R2} + ${R3} = ${Rt} Ω`, answers:{rt:Rt}};
+  if(level===2) return {help:'En serie la corriente es igual en todos los elementos.', statement:`Un circuito en serie con R1 = ${R1} Ω, R2 = ${R2} Ω y R3 = ${R3} Ω se conecta a ${Vt} V. Calcula la intensidad del circuito.`, fields:[{key:'i',label:'Intensidad',unit:'A'}], solution:`Rtotal = ${Rt} Ω; I = ${Vt}/${Rt} = ${I} A`, answers:{i:I}};
+  if(level===3) return {help:'La tensión total se reparte proporcionalmente.', statement:`En un circuito serie con ${Vt} V, R1 = ${R1} Ω, R2 = ${R2} Ω y R3 = ${R3} Ω, calcula la caída de tensión en R1.`, fields:[{key:'v1',label:'Tensión en R1',unit:'V'}], solution:`I = ${Vt}/${Rt} = ${I} A; V1 = I×R1 = ${I}×${R1} = ${V1} V`, answers:{v1:V1}};
+  if(level===4) return {help:'Comprueba que V1 + V2 + V3 = Vtotal.', statement:`En un circuito serie con ${Vt} V y resistencias ${R1} Ω, ${R2} Ω y ${R3} Ω, calcula V2 y V3.`, fields:[{key:'v2',label:'Tensión en R2',unit:'V'},{key:'v3',label:'Tensión en R3',unit:'V'}], solution:`I = ${Vt}/${Rt} = ${I} A; V2 = ${V2} V; V3 = ${V3} V`, answers:{v2:V2,v3:V3}};
+  return {help:'Integra resistencia equivalente, corriente y reparto de tensión.', statement:`Un circuito serie con R1 = ${R1} Ω, R2 = ${R2} Ω y R3 = ${R3} Ω se conecta a ${Vt} V. Calcula Rtotal, la intensidad y la tensión en R3.`, fields:[{key:'rt',label:'R total',unit:'Ω'},{key:'i',label:'Intensidad',unit:'A'},{key:'v3',label:'Tensión en R3',unit:'V'}], solution:`Rtotal = ${Rt} Ω; I = ${Vt}/${Rt} = ${I} A; V3 = ${I}×${R3} = ${V3} V`, answers:{rt:Rt,i:I,v3:V3}};
+}
+
+function generatePracticeParalelo(level){
+  const V = randInt(6,24), R = randInt(20,80), n = randInt(2,4), Ibranch = round2(V/R), It = round2(Ibranch*n), Req = round2(R/n);
+  if(level===1) return {help:'En paralelo igual: Req = R / n.', statement:`Hay ${n} resistencias iguales de ${R} Ω conectadas en paralelo. Calcula la resistencia equivalente.`, fields:[{key:'req',label:'R equivalente',unit:'Ω'}], solution:`Req = R/n = ${R}/${n} = ${Req} Ω`, answers:{req:Req}};
+  if(level===2) return {help:'En paralelo, cada rama tiene la misma tensión que la fuente.', statement:`${n} resistencias iguales de ${R} Ω están en paralelo con una fuente de ${V} V. Calcula la corriente que pasa por una rama.`, fields:[{key:'ib',label:'Corriente por rama',unit:'A'}], solution:`Irama = V/R = ${V}/${R} = ${Ibranch} A`, answers:{ib:Ibranch}};
+  if(level===3) return {help:'La intensidad total es la suma de las corrientes de rama.', statement:`En el montaje anterior, calcula la intensidad total si hay ${n} ramas iguales.`, fields:[{key:'it',label:'Intensidad total',unit:'A'}], solution:`Itotal = n × Irama = ${n} × ${Ibranch} = ${It} A`, answers:{it:It}};
+  if(level===4) return {help:'En paralelo: más ramas iguales implican menor resistencia equivalente.', statement:`Una fuente de ${V} V alimenta ${n} ramas iguales de ${R} Ω. Calcula la resistencia equivalente y la intensidad total.`, fields:[{key:'req',label:'R equivalente',unit:'Ω'},{key:'it',label:'Intensidad total',unit:'A'}], solution:`Req = ${Req} Ω; Itotal = ${V}/${Req} = ${It} A`, answers:{req:Req,it:It}};
+  const n2 = n+1, Req2 = round2(R/n2), It2 = round2(V/Req2);
+  return {help:'Comparar número de ramas ayuda a comprender el efecto del paralelo.', statement:`Con una fuente de ${V} V y resistencias iguales de ${R} Ω, calcula la intensidad total con ${n} ramas y con ${n2} ramas.`, fields:[{key:'it1',label:`Itotal con ${n} ramas`,unit:'A'},{key:'it2',label:`Itotal con ${n2} ramas`,unit:'A'}], solution:`Con ${n} ramas: Req=${Req} Ω, It=${It} A. Con ${n2} ramas: Req=${Req2} Ω, It=${It2} A`, answers:{it1:It,it2:It2}};
+}
+
+function generatePracticeDivisor(level){
+  const Vin = randInt(9,24), R1 = randInt(1,9)*1000, R2 = randInt(1,9)*1000, Vout = round2(Vin*R2/(R1+R2)), I = round2(Vin/(R1+R2));
+  const k1 = Math.round(R1/1000), k2 = Math.round(R2/1000);
+  if(level===1) return {help:'Fórmula del divisor: Vout = Vin × R2 / (R1 + R2).', statement:`En un divisor de tensión, Vin = ${Vin} V, R1 = ${k1} kΩ y R2 = ${k2} kΩ. Calcula Vout.`, fields:[{key:'vout',label:'Tensión de salida',unit:'V'}], solution:`Vout = ${Vin} × ${k2}/(${k1}+${k2}) = ${Vout} V`, answers:{vout:Vout}};
+  if(level===2) return {help:'La resistencia inferior fija la salida tomada en el punto medio.', statement:`Para Vin = ${Vin} V, R1 = ${k1} kΩ y R2 = ${k2} kΩ, calcula la corriente total del divisor.`, fields:[{key:'i',label:'Corriente total',unit:'A'}], solution:`I = Vin/(R1+R2) = ${Vin}/(${R1+R2}) = ${I} A`, answers:{i:I}};
+  if(level===3) return {help:'Primero calcula la corriente y luego la caída de tensión en R2.', statement:`Con Vin = ${Vin} V, R1 = ${k1} kΩ y R2 = ${k2} kΩ, calcula la tensión en R2.`, fields:[{key:'v2',label:'Tensión en R2',unit:'V'}], solution:`I = ${I} A; V2 = I×R2 = ${I}×${R2} = ${Vout} V`, answers:{v2:Vout}};
+  if(level===4) return {help:'En el divisor, Vout siempre será menor que Vin.', statement:`Un divisor tiene Vin = ${Vin} V, R1 = ${k1} kΩ y R2 = ${k2} kΩ. Calcula Vout y la tensión en R1.`, fields:[{key:'vout',label:'Vout',unit:'V'},{key:'v1',label:'Tensión en R1',unit:'V'}], solution:`Vout = ${Vout} V; V1 = Vin - Vout = ${Vin} - ${Vout} = ${round2(Vin-Vout)} V`, answers:{vout:Vout,v1:round2(Vin-Vout)}};
+  return {help:'Comprueba la relación entre la parte superior e inferior del divisor.', statement:`Con Vin = ${Vin} V, R1 = ${k1} kΩ y R2 = ${k2} kΩ, calcula la corriente total, Vout y la potencia aproximada entregada por la fuente (P = V × I).`, fields:[{key:'i',label:'Corriente total',unit:'A'},{key:'vout',label:'Vout',unit:'V'},{key:'p',label:'Potencia',unit:'W'}], solution:`I = ${I} A; Vout = ${Vout} V; P = ${Vin} × ${I} = ${round2(Vin*I)} W`, answers:{i:I,vout:Vout,p:round2(Vin*I)}};
+}
+
+function renderPracticeExercise(){
+  updatePracticeLevels();
+  practiceData = generatePractice();
+  const practiceGuides = {
+    ohm: {
+      base: 'Recuerda la relación entre las tres magnitudes: V = I × R, I = V / R y R = V / I.',
+      advanced: 'En niveles altos, fíjate en qué magnitud permanece constante y compara cómo cambian las otras dos.'
+    },
+    serie: {
+      base: 'En serie: 1) suma las resistencias, 2) calcula la corriente total, 3) calcula las caídas de tensión si te las piden.',
+      advanced: 'En niveles 4 y 5 conviene resolver siempre en este orden: Rtotal → Itotal → tensiones parciales y comprobar que V1 + V2 + V3 = Vtotal.'
+    },
+    paralelo: {
+      base: 'En paralelo con ramas iguales: 1) calcula R_eq = R / n, 2) calcula la corriente total con esa equivalente, 3) recuerda que cada rama tiene la misma tensión que la fuente.',
+      advanced: 'En niveles 4 y 5 compara cómo cambia la resistencia equivalente al aumentar el número de ramas: más ramas iguales implican menos resistencia total y más corriente total.'
+    },
+    divisor: {
+      base: 'En el divisor: 1) suma R1 + R2, 2) calcula la corriente total o usa directamente la fórmula del divisor, 3) obtén la tensión de salida en R2.',
+      advanced: 'En niveles 4 y 5 es útil comprobar al final que V1 + V2 = Vin y que la salida siempre es menor que la tensión de entrada.'
+    }
+  };
+  const guide = practiceGuides[practiceBlock];
+  let helpHtml = '<strong>Pista:</strong> ' + practiceData.help;
+  if (guide) {
+    helpHtml += `<div class="step-box" style="margin-top:10px"><span class="step-num">Resumen</span> ${guide.base}</div>`;
+    if (practiceLevel >= 4) {
+      helpHtml += `<div class="step-box" style="margin-top:10px"><span class="step-num">Nivel ${practiceLevel}</span> ${guide.advanced}</div>`;
+    }
+  }
+  document.getElementById('practiceHelp').innerHTML = helpHtml;
+  document.getElementById('practiceStatement').textContent = practiceData.statement;
+  document.getElementById('practiceInputs').innerHTML = practiceData.fields.map(f =>
+    `<div class="practice-field"><label for="practice-${f.key}">${f.label} (${f.unit})</label><input id="practice-${f.key}" data-key="${f.key}" type="text" inputmode="decimal" placeholder="Introduce el valor"></div>`
+  ).join('');
+  const fb = document.getElementById('practiceFeedback');
+  fb.className = 'practice-feedback';
+  fb.style.display = 'none';
+  fb.innerHTML = '';
+}
+
+function checkPracticeAnswer(){
+  const fb = document.getElementById('practiceFeedback');
+  if(!practiceData || !fb) return;
+
+  const inputs = document.querySelectorAll('#practiceInputs input');
+  let allOk = true;
+  inputs.forEach(inp => {
+    const key = inp.dataset.key;
+    const expected = practiceData.answers[key];
+    const raw = (inp.value || '').replace(',', '.').trim();
+    const val = parseFloat(raw);
+    if (!Number.isFinite(val) || !approxEqual(val, expected)) allOk = false;
+  });
+
+  fb.style.display = 'block';
+  if(allOk){
+    fb.className = 'practice-feedback ok';
+    fb.innerHTML = '✅ ¡Correcto!<div class="practice-solution">' + formatEsText(practiceData.solution) + '</div>';
+    if (practiceMaxLevel[practiceBlock] < practiceLevel) {
+      practiceMaxLevel[practiceBlock] = practiceLevel;
+    }
+    updateTestUnlockUI();
+  } else {
+    fb.className = 'practice-feedback fail';
+    fb.innerHTML = '❌ Hay algún valor que no coincide. Revisa los cálculos y escribe los decimales con <strong>coma</strong>. Recuerda redondear a <strong>2 decimales</strong>.<div class="practice-solution" style="margin-top:6px">Pista: ' + (practiceData.help || 'Vuelve a recordar la fórmula del bloque.') + '</div>';
+  }
+}
+
+function showPracticeSolution(){
+  if(!practiceData) return;
+  const fb = document.getElementById('practiceFeedback');
+  fb.style.display = 'block';
+  fb.className = 'practice-feedback ok';
+  fb.innerHTML = '👁️ Solución mostrada.<div class="practice-solution">' + practiceData.solution + '</div>';
+}
+
+function prevPracticeLevel(){
+  practiceLevel = practiceLevel > 1 ? practiceLevel - 1 : 5;
+  renderPracticeExercise();
+  scrollPracticeIntoView();
+}
+
+function regenPracticeSameLevel(){
+  renderPracticeExercise();
+}
+
+function nextPracticeLevel(){
+  practiceLevel = practiceLevel < 5 ? practiceLevel + 1 : 1;
+  renderPracticeExercise();
+  scrollPracticeIntoView();
+}
+
+renderPracticeExercise();
+
+
+
+// ── Calculadora del Test (prefijo tc) ───────────────
+let tcExpr = '';
+let tcJustEq = false;
+
+
+</script>
+
+</body>
+</html>
